@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design My Stall | Build your exhibition stall in eight questions</title>
+<meta name="description" content="Answer eight questions and watch your exhibition stall get built in 3D. Five concepts, your logo on the wall, and a design sheet as PDF or image. Free.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0}
+img,svg{display:block;max-width:100%}button,input,select{font:inherit;color:inherit}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Type and neutrals follow the live designmystall.com theme. Accent is the Coalesce logo crimson (#bc254a); change --acc to switch. */
+:root{--bg:#f3f3f0;--ink:#0c0c0c;--ink2:#3a3a38;--mute:#73736f;--line:rgba(12,12,12,.12);--line2:rgba(12,12,12,.07);
+--acc:#bc254a;--acch:#d23a5f;--accd:#96193a;--acc2:#fae4ea;--grey:#929497;--card:#fff;--dark:#171717;--r:22px;
+--f:"Geist Variable",Geist,"Helvetica Neue",Arial,sans-serif;--stall-font:var(--f);--dim-font:var(--f);
+--pad:clamp(18px,4vw,40px)}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--f);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;line-height:1}
+h1{font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:-.05em;line-height:.97}
+h2{font-size:clamp(1.9rem,3.6vw,3rem);letter-spacing:-.04em}
+h3{font-size:1.2rem;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1380px;margin:0 auto;padding:0 var(--pad)}
+
+.bar{display:flex;align-items:center;gap:28px;padding:18px 0}
+.logo{font-weight:600;font-size:1.25rem;letter-spacing:-.04em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:20px;height:20px;border:4px solid var(--ink);border-bottom-color:var(--acc);border-right-color:var(--acc);border-radius:3px}
+.bar nav{display:flex;gap:26px}.bar nav a{text-decoration:none;color:var(--mute);font-size:.95rem}.bar nav a:hover{color:var(--ink)}
+@media(max-width:820px){.bar nav{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 .98rem/1 var(--f);padding:15px 24px;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:var(--acc);color:#fff}.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn.acc{background:var(--acc);color:#fff}.btn.acc:hover{background:var(--acch)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
+.btn[disabled]{opacity:.55;cursor:progress}
+.textbtn{background:none;border:0;padding:6px 0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+.textbtn:hover{color:var(--ink)}.textbtn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* builder */
+.hero{display:grid;grid-template-columns:minmax(340px,41fr) 59fr;gap:clamp(18px,2.2vw,32px);align-items:stretch;padding:8px 0 0}
+.left{display:flex;flex-direction:column;gap:24px;padding:16px 0 4px}
+.left>p{color:var(--ink2);max-width:42ch;font-size:1.08rem}
+.card{background:var(--card);border-radius:var(--r);padding:clamp(20px,2.1vw,30px);display:flex;flex-direction:column;gap:18px;box-shadow:0 0 0 1px var(--line2),0 24px 50px -36px rgba(12,12,12,.45)}
+.count{font-size:.9rem;color:var(--mute);display:flex;justify-content:space-between}
+.count b{color:var(--ink);font-weight:500}
+.prog{list-style:none;margin:-6px 0 0;padding:0;display:flex;gap:5px}
+.prog li{flex:1}
+.prog button{display:block;width:100%;padding:8px 0;border:0;background:none;cursor:pointer}
+.prog button::after{content:"";display:block;height:6px;border-radius:99px;background:#e4e4df;transition:background .25s}
+.prog button.past::after{background:var(--ink)}.prog button.now::after{background:var(--acc)}.prog button.seen::after{background:#b9b9b4}
+.prog button[disabled]{cursor:default}
+.prog button:focus-visible{outline:2.5px solid var(--acc);outline-offset:1px;border-radius:6px}
+.q{display:none;flex-direction:column;gap:14px}.q.on{display:flex}
+.q legend{font-weight:600;font-size:clamp(1.45rem,2.2vw,1.9rem);line-height:1.08;letter-spacing:-.035em;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;cursor:pointer;border:0;background:none;padding:0}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;font-size:.94rem;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
+.chip:hover span{border-color:var(--ink)}
+.chip input:checked+span,.chip[aria-pressed=true] span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip input:focus-visible+span,.chip:focus-visible span{outline:2.5px solid var(--acc);outline-offset:2px}
+.chip:focus{outline:none}
+.plan{width:15px;height:15px;border:2.5px solid currentColor;flex:none}
+.plan.p1{border-bottom-color:var(--acc)}.plan.p2{border-bottom-color:var(--acc);border-right-color:var(--acc)}
+.plan.p3{border-color:var(--acc);border-top-color:currentColor}.plan.p4{border-color:var(--acc)}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>.field{flex:1 1 130px}.field.color{flex:0 0 auto}
+.field{display:flex;flex-direction:column;gap:6px;font-size:.86rem;color:var(--mute)}
+.field input{padding:12px 13px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;font-size:1rem;min-width:0;width:100%}
+.field input::placeholder{color:var(--mute);opacity:.7}
+.field input:focus-visible{outline:2.5px solid var(--acc);outline-offset:1px;border-color:transparent}
+.field input[type=color]{padding:3px;width:64px;height:47px;cursor:pointer}
+.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.86rem;color:var(--mute)}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw button:hover,.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.sw button:focus-visible{outline:2.5px solid var(--acc);outline-offset:3px}
+.err{margin:10px 0 0;font-size:.9rem;color:#b3261e}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nav small{color:var(--mute);margin-left:auto}
+
+.pickme{display:grid;gap:8px}
+.pickme button{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--bg);border:1.5px solid transparent;border-radius:16px;padding:6px 14px 6px 6px;cursor:pointer;transition:box-shadow .15s,background .15s}
+.pickme button b{font-weight:600;font-size:1.08rem;letter-spacing:-.02em;display:block}.pickme button small{color:var(--mute);font-size:.88rem}
+.pickme button kbd{font:500 .8rem/1 var(--f);color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+.pickme button:hover{background:#ececE7}
+.pickme button[aria-pressed=true]{background:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--acc)}
+.pickme button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pickme .th{background:#fff;border-radius:11px}
+.feats{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.feats li{background:var(--acc2);border-radius:8px;padding:5px 10px;font-size:.88rem}
+.done{background:var(--acc2);border-radius:14px;padding:16px 18px}.done b{font-weight:600;font-size:1.2rem;display:block;margin-bottom:4px}
+
+/* the hall: a dark exhibition floor with the plot lit from above */
+.hall{position:sticky;top:14px;align-self:start;height:min(calc(100vh - 28px),740px);border-radius:var(--r);overflow:hidden;min-height:520px;display:flex;flex-direction:column;color:#fff;
+background:radial-gradient(62% 44% at 50% 64%,#55554f 0,#2a2a28 52%,#0c0c0c 100%)}
+.hall::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/100% 72px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/72px 100%;pointer-events:none}
+.beam{position:absolute;top:0;width:46%;height:84%;background:linear-gradient(180deg,rgba(255,228,216,.3),rgba(255,228,216,0) 80%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:0;transition:opacity 1.4s;pointer-events:none;mix-blend-mode:screen}
+.beam.a{left:6%}.beam.b{right:6%}
+.hall.lit .beam{opacity:1}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 0;flex-wrap:wrap}
+.sign{background:#fff;color:var(--ink);border-radius:12px;padding:9px 14px;font-size:.88rem;line-height:1.3}
+.sign b{display:block;font-weight:600;font-size:1.05rem;letter-spacing:-.02em}
+.views{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;backdrop-filter:blur(6px)}
+.views button{border:0;background:none;color:#fff;font-size:.88rem;padding:8px 14px;border-radius:999px;cursor:pointer}
+.views button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.views button:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
+.stage{flex:1;display:grid;place-items:center;padding:6px 10px 0;position:relative;z-index:1}
+.stage svg{width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
+.stage:focus-visible{outline:2.5px solid var(--acc);outline-offset:-6px;border-radius:var(--r)}
+.stats{position:relative;z-index:2;display:flex;gap:26px;align-items:baseline;padding:0 22px 14px;font-size:.86rem;color:#b9b9b4;flex-wrap:wrap}
+.stats b{display:block;color:#fff;font-weight:500;font-size:1.15rem;letter-spacing:-.02em}
+.stats .hint{margin-left:auto}
+.aisle{position:relative;z-index:2;min-height:62px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;font-size:.94rem;gap:12px}
+.aisle b{font-weight:600}
+@keyframes sbin{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.sb{animation:sbin .5s cubic-bezier(.2,.9,.3,1.1) both}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.hall{order:-1;position:relative;top:0;height:auto;min-height:0}.left{padding-top:0}.stats .hint{display:none}}
+@media (prefers-reduced-motion:reduce){.sb{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+
+/* sections */
+.band{padding-top:clamp(64px,8vw,116px)}
+.lede{color:var(--ink2);max-width:56ch;margin-top:14px;font-size:1.08rem}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:32px}
+.sizes button{background:#fff;border:1.5px solid transparent;border-radius:18px;padding:8px 14px 16px;text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--line2);transition:transform .2s,border-color .2s}
+.sizes button:hover{transform:translateY(-4px);border-color:var(--ink)}
+.sizes button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sizes b{display:block;font-weight:600;font-size:1.15rem;letter-spacing:-.03em}.sizes small{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0 0;padding:0;counter-reset:s}
+.steps li{list-style:none;background:#fff;border-radius:var(--r);padding:22px 22px 26px;counter-increment:s;box-shadow:0 0 0 1px var(--line2)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;font-size:1.15rem;margin-bottom:34px}
+.steps p{color:var(--ink2);margin-top:8px}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.type{background:var(--dark);color:#fff;border-radius:var(--r);padding:8px 20px 24px}.type p{color:#b9b9b4;margin-top:8px;font-size:.95rem}
+.type-art{margin:0 -8px 6px}
+.faq{margin-top:28px;max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:600;font-size:1.15rem;letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-weight:400;font-size:1.5rem;line-height:.9;color:var(--accd)}
+.faq details[open] summary::after{content:"\2212"}.faq summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.faq p{color:var(--ink2);margin-top:10px;max-width:64ch}
+@media(max-width:1000px){.sizes{grid-template-columns:repeat(3,1fr)}.types{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.steps li::before{margin-bottom:16px}}
+@media(max-width:560px){.sizes{grid-template-columns:1fr 1fr}.types{grid-template-columns:1fr}}
+.end{margin-top:clamp(64px,8vw,116px);background:var(--ink);color:#fff}
+.end .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-top:52px;padding-bottom:52px}
+.end h2{max-width:15ch}.end small{flex-basis:100%;color:#8c8c87}
+
+/* design sheet: only shown when printing or saving as PDF */
+#sheet{display:none}
+@page{margin:14mm}
+@media print{
+  body>*:not(#sheet):not(#logo-def){display:none!important}
+  body{background:#fff}
+  #sheet{display:block;color:#0c0c0c;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #sheet header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #0c0c0c;padding-bottom:8px;margin-bottom:14px}
+  #sheet header b{font-size:14pt;letter-spacing:-.03em}
+  #sheet h1{font-size:26pt;letter-spacing:-.04em;margin-bottom:4px}
+  #sheet .tag{color:#73736f;margin-bottom:10px}
+  #sheet .views2{display:grid;grid-template-columns:3fr 2fr;gap:10px;align-items:center;border:1px solid #d4d4cf;border-radius:10px;padding:6px;margin-bottom:14px}
+  #sheet svg{width:100%;height:auto}
+  #sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  #sheet h2{font-size:12pt;letter-spacing:-.02em;margin:0 0 6px;border-bottom:1px solid #d4d4cf;padding-bottom:4px}
+  #sheet dl{margin:0}#sheet dl div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dotted #d4d4cf}
+  #sheet dt{color:#73736f}#sheet dd{margin:0;text-align:right}
+  #sheet ul{margin:0;padding-left:16px}#sheet li{padding:1.5px 0}
+  #sheet footer{margin-top:16px;padding-top:8px;border-top:1px solid #d4d4cf;color:#73736f;font-size:9pt}
+}
+
+/* ---------- site shell (all pages) ---------- */
+header.site{position:sticky;top:0;z-index:30;background:rgba(243,243,240,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.bar{padding:14px 0;gap:22px}
+.bar nav{gap:22px}.bar nav a[aria-current=page]{color:var(--ink);font-weight:500}
+.menu{display:none;border:0;background:none;font:500 .95rem/1 var(--f);padding:12px 4px;cursor:pointer;color:var(--ink)}
+.menu:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(max-width:1060px){.menu{display:block}.bar{flex-wrap:wrap}.bar nav{display:none;order:5;flex-basis:100%;flex-direction:column;gap:0;padding:6px 0 10px}
+.bar nav.open{display:flex}.bar nav a{padding:12px 0;border-top:1px solid var(--line2);font-size:1.05rem;color:var(--ink)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:500;letter-spacing:.02em;color:var(--accd);text-transform:uppercase}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--acc);border-radius:2px}
+.crumbs{font-size:.88rem;color:var(--mute);padding-top:26px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.phero{padding:18px 0 0;display:grid;gap:18px;max-width:900px}
+.phero p{color:var(--ink2);font-size:1.12rem;max-width:60ch}
+.sec-head{display:grid;gap:12px;max-width:760px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.art svg{width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.tint{background:#ebebe6}.inkband{background:var(--ink);color:#fff}
+.inkband .lede,.inkband p{color:#b9b9b4}.inkband .eyebrow{color:#ff9db5}
+section.pad{padding:clamp(56px,7vw,100px) 0}
+section.band.pad{padding-bottom:clamp(56px,7vw,100px)}
+
+/* home hero */
+.hhero{display:grid;grid-template-columns:minmax(340px,44fr) 56fr;gap:clamp(18px,2.4vw,36px);align-items:center;padding:18px 0 0}
+.hhero .left{gap:22px}
+.hhero h1 em{font-style:normal;color:var(--acc);display:block}
+.try{background:#fff;border-radius:var(--r);padding:18px;display:grid;gap:12px;box-shadow:0 0 0 1px var(--line2),0 24px 50px -36px rgba(12,12,12,.45);max-width:520px}
+.try .field input{font-size:1.05rem}
+.hhall{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;min-height:520px;display:flex;flex-direction:column;background:radial-gradient(62% 44% at 50% 62%,#55554f 0,#2a2a28 52%,#0c0c0c 100%)}
+.hhall::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/100% 72px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/72px 100%;pointer-events:none}
+.hhall .top{padding:16px 16px 0}.hhall .stage{min-height:340px}
+.seg{display:flex;flex-wrap:wrap;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;backdrop-filter:blur(6px)}
+.seg button{border:0;background:none;color:#fff;font-size:.86rem;padding:8px 13px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}.seg button:focus-visible{outline:2.5px solid #fff;outline-offset:2px}
+.ticker{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.ticker span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.88rem;color:var(--ink2);background:#fff}
+@media(max-width:980px){.hhero{grid-template-columns:1fr}.hhall{min-height:0}}
+
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}
+.cardx{background:#fff;border-radius:var(--r);padding:10px 20px 22px;box-shadow:0 0 0 1px var(--line2);display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
+a.cardx{text-decoration:none}a.cardx:hover,.cardx.lift:hover{transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--ink)}
+a.cardx:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.cardx .art{margin:0 -10px}.cardx small{color:var(--mute);font-size:.86rem}
+.cardx p{color:var(--ink2);font-size:.97rem}.cardx .more{margin-top:auto;padding-top:10px;font-weight:500;color:var(--accd);text-decoration:none}
+.cardx .more:hover{text-decoration:underline}
+.cardx.dark{background:var(--dark);color:#fff;box-shadow:none}.cardx.dark p{color:#b9b9b4}.cardx.dark small{color:#8c8c87}.cardx.dark .more{color:#ff9db5}
+.num{font-size:.86rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.pad-top{padding-top:20px}
+@media(max-width:1000px){.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid4,.grid3,.grid2{grid-template-columns:1fr}}
+
+/* only-here features */
+.only{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);border-radius:var(--r);overflow:hidden;margin-top:32px}
+.only div{background:var(--ink);padding:24px 22px 26px}
+.only b{display:block;font-weight:600;font-size:1.12rem;letter-spacing:-.02em;margin-bottom:6px;color:#fff}
+.only i{font-style:normal;display:inline-block;font-size:.78rem;color:#ff9db5;border:1px solid rgba(255,157,181,.4);border-radius:999px;padding:3px 9px;margin-bottom:14px}
+@media(max-width:900px){.only{grid-template-columns:1fr 1fr}}@media(max-width:560px){.only{grid-template-columns:1fr}}
+
+/* split section and sheet mock */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.ticks{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:10px}
+.ticks li{padding-left:28px;position:relative;color:var(--ink2)}
+.ticks li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:8px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+.mock{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 0 0 1px var(--line2),0 40px 70px -50px rgba(12,12,12,.6);transform:rotate(1.2deg)}
+.mock header{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:8px;font-size:.86rem}
+.mock header b{letter-spacing:-.03em;font-size:1rem}
+.mock .two{display:grid;grid-template-columns:3fr 2fr;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:4px}
+.mock dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 22px;font-size:.88rem}
+.mock dl div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted var(--line)}
+.mock dt{color:var(--mute)}.mock dd{margin:0}
+@media(max-width:900px){.split{grid-template-columns:1fr}.mock{transform:none}}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin-top:28px;border-radius:var(--r);box-shadow:0 0 0 1px var(--line2);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.96rem}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:.86rem}tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td a{color:var(--accd);font-weight:500}
+
+/* stall types page */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.jump a{text-decoration:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:.92rem}
+.jump a:hover{border-color:var(--ink)}.jump a:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
+.tblock{display:grid;grid-template-columns:5fr 6fr;gap:clamp(20px,3.4vw,56px);align-items:center;padding:clamp(34px,4.4vw,60px) 0;border-top:1px solid var(--line)}
+.tblock:nth-of-type(even) .tart{order:2}
+.tart{background:#fff;border-radius:var(--r);box-shadow:0 0 0 1px var(--line2);padding:6px;cursor:grab}
+.tblock h3{font-size:clamp(1.5rem,2.4vw,2.1rem);letter-spacing:-.035em;margin:8px 0 12px}
+.tblock>div>p{color:var(--ink2);max-width:58ch}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.pc h4{margin:0 0 8px;font-size:.84rem;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.pc ul{margin:0;padding-left:18px;color:var(--ink2);font-size:.95rem;display:grid;gap:5px}
+.meta{display:inline-flex;gap:8px;align-items:center;background:var(--acc2);border-radius:8px;padding:6px 11px;font-size:.9rem;margin-right:10px}
+dl.gloss{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+dl.gloss div{padding:16px 0;border-top:1px solid var(--line)}dl.gloss dt{font-weight:600;letter-spacing:-.01em}dl.gloss dd{margin:4px 0 0;color:var(--ink2)}
+@media(max-width:860px){.tblock{grid-template-columns:1fr}.tblock:nth-of-type(even) .tart{order:0}.pc,dl.gloss{grid-template-columns:1fr}}
+
+/* how it works */
+.hsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px;counter-reset:h}
+.hsteps .cardx{counter-increment:h}.hsteps .cardx h3::before{content:"0" counter(h);display:block;font-size:.86rem;color:var(--accd);font-weight:500;margin-bottom:6px;letter-spacing:0}
+@media(max-width:1000px){.hsteps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.hsteps{grid-template-columns:1fr}}
+
+/* faq page */
+.faqtools{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:8px}
+.faqtools .field{flex:1 1 280px;max-width:460px}
+.faq h3{margin:34px 0 4px;font-size:.86rem;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.faq .none{color:var(--mute);padding:20px 0}
+
+/* contact */
+.cform{background:#fff;border-radius:var(--r);padding:clamp(20px,2.4vw,32px);box-shadow:0 0 0 1px var(--line2),0 24px 50px -36px rgba(12,12,12,.45);display:grid;gap:14px}
+.field select,.field textarea{padding:12px 13px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;font:inherit;font-size:1rem;width:100%}
+.field textarea{min-height:120px;resize:vertical}
+.field select:focus-visible,.field textarea:focus-visible{outline:2.5px solid var(--acc);outline-offset:1px;border-color:transparent}
+.fine{font-size:.84rem;color:var(--mute)}.fine a{color:var(--ink2)}
+.saved{background:var(--dark);color:#fff;border-radius:var(--r);padding:8px 20px 22px}
+.saved p{color:#b9b9b4;font-size:.95rem;margin-top:6px}.saved label{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.95rem;cursor:pointer}
+.saved input{width:18px;height:18px;accent-color:var(--acc);margin-top:3px}
+.cgrid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(18px,2.4vw,32px);align-items:start;margin-top:30px}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+
+/* blog */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.post .cover{border-radius:14px;background:var(--bg);margin:0 -10px}
+.post h3{font-size:1.16rem;line-height:1.22}.post .tagl{color:var(--accd);font-size:.84rem;font-weight:500}
+
+/* footer */
+.cta{margin-top:clamp(64px,8vw,116px);background:var(--acc);color:#fff}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-top:56px;padding-bottom:56px}
+.cta h2{max-width:16ch}.cta small{display:block;margin-bottom:10px;opacity:.85}
+.cta .btn{background:#fff;color:var(--ink)}.cta .btn:hover{background:var(--ink);color:#fff}
+.cta .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}.cta .btn.ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.cta .btn:focus-visible{outline-color:#fff}
+footer.site{background:var(--ink);color:#b9b9b4;font-size:.94rem}
+footer.site .cols{display:grid;grid-template-columns:5fr 3fr 3fr 3fr;gap:30px;padding:54px 0 34px}
+footer.site .logo{color:#fff}footer.site .logo i{border-color:#fff;border-bottom-color:var(--acc);border-right-color:var(--acc)}
+footer.site h2{font-size:.84rem;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:#8c8c87;margin-bottom:12px}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.site a{text-decoration:none;color:#d4d4cf}footer.site a:hover{color:#fff}
+footer.site .base{border-top:1px solid rgba(255,255,255,.12);padding:18px 0 26px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-size:.86rem;color:#8c8c87}
+@media(max-width:860px){footer.site .cols{grid-template-columns:1fr 1fr}}
+
+/* ---------- designer additions ---------- */
+.hall{top:76px;height:min(calc(100vh - 92px),760px)}
+.headrow{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font:500 .9rem/1 var(--f);cursor:pointer;color:var(--ink);text-decoration:none}
+.pill:hover{border-color:var(--ink)}.pill:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill .dice{width:14px;height:14px;border:2px solid currentColor;border-radius:4px;position:relative}
+.pill .dice::after{content:"";position:absolute;left:3px;top:3px;width:4px;height:4px;border-radius:50%;background:var(--acc)}
+.logobox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--ink2)}
+.logobox.has{border-style:solid;border-color:var(--ink)}
+.logobox img{height:38px;max-width:120px;object-fit:contain;background:#fff;border-radius:6px}
+.logobox input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.logobox input[type=file]:focus-visible+label{outline:2.5px solid var(--acc);outline-offset:2px}
+.note{font-size:.88rem;color:var(--accd);font-weight:500}
+.shared{background:var(--acc2);border-radius:14px;padding:12px 16px;font-size:.94rem}
+.stages{flex:1;display:flex;position:relative;z-index:1;min-height:0}
+.stages .stage{flex:1;min-width:0}
+.stages.two .stage{padding:6px 2px 0}.stages.two .stage+.stage{border-left:1px dashed rgba(255,255,255,.22)}
+.tagc{position:absolute;bottom:8px;z-index:3;background:rgba(12,12,12,.7);color:#fff;border-radius:999px;padding:6px 12px;font-size:.84rem;pointer-events:none}
+#tag1{left:14px}#tag2{right:14px}
+.pickme button .ab{font:600 .78rem/1 var(--f);border-radius:6px;padding:4px 7px;background:var(--ink);color:#fff}
+.pickme button .ab.b{background:var(--acc)}
+.r-tools{display:flex;gap:8px;flex-wrap:wrap}
+.meter{height:6px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:6px;overflow:hidden;min-width:96px}
+.meter i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:.94rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){.hall{top:0;height:auto}.stages{min-height:300px}.views{flex-wrap:wrap}}
+@media(max-width:560px){header.site .bar>.btn{display:none}.menu{margin-left:auto}.logo{margin-right:0}}
+
+/* the stall always fits inside its stage, whatever the screen shape, so nothing is cut */
+.stages .stage{display:block;position:relative;min-height:0;padding:0}
+.stages .stage svg{position:absolute;inset:6px 10px 0;width:calc(100% - 20px);height:calc(100% - 6px)}
+.stages.two .stage svg{inset:6px 2px 0;width:calc(100% - 4px)}
+.hall .stats{padding-top:12px;padding-bottom:6px}
+.cap{position:relative;z-index:2;margin:0;padding:0 22px 18px;color:#b9b9b4;font-size:.9rem}
+@media(max-width:980px){.stages{min-height:340px}}
+
+section[id],div[id=build]{scroll-margin-top:84px}
+header.site .bar>.btn{display:inline-flex}
+@media(max-width:1060px){header.site .bar nav{display:none}}
+@media(max-width:560px){header.site .logo{margin-right:auto}}
+.lucky{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--ink2);font-size:.95rem}
+.lucky span{flex:1 1 220px;max-width:38ch}
+.btn.big{font-size:1.08rem;padding:18px 28px;gap:10px;background:var(--acc);color:#fff;box-shadow:0 14px 30px -14px var(--acc)}
+.btn.big:hover{background:var(--acch);color:#fff}
+.btn .dice{width:18px;height:18px;border:2px solid currentColor;border-radius:5px;position:relative;flex:none}
+.btn .dice::before,.btn .dice::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor}
+.btn .dice::before{left:2px;top:2px}.btn .dice::after{right:2px;bottom:2px}
+@keyframes roll{to{transform:rotate(360deg)}}
+.rolling .dice{animation:roll .5s cubic-bezier(.3,.7,.3,1)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);gap:10px}.btn.ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+button.cardx{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}button.cardx.dark{color:#fff}
+button.cardx:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.cta .btn{gap:10px}
+@media (prefers-reduced-motion:reduce){.rolling .dice{animation:none}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap bar">
+  <a class="logo" href="#top" aria-label="Design My Stall, top of page"><i aria-hidden="true"></i>designmystall</a>
+  <nav id="nav" aria-label="On this page"><a href="#only">Why this designer</a><a href="#layouts">Layouts</a><a href="#after">What happens next</a><a href="#faq">Questions</a></nav>
+  <a class="btn" href="#build">Build my stall</a>
+</div></header>
+<main id="top">
+<svg id="logo-def" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="logo-defs"></defs></svg>
+<div class="wrap">
+  <section class="hero" id="build" aria-label="Stall designer" style="padding-top:22px">
+    <div class="left">
+      <span class="eyebrow">Free exhibition stall designer</span>
+      <h1 id="headline">Answer eight questions. Watch your stall get built.</h1>
+      <p id="sub">Each answer adds a piece to the stall on the show floor. At the end you get five finished concepts, a design sheet, and a copy by email.</p>
+      <div class="lucky"><button type="button" class="btn big" id="surprise"><i class="dice" aria-hidden="true"></i>Surprise me</button><span>Not sure where to start? One click builds a random stall. Click again until you like one.</span></div>
+      <p class="shared" id="shared" hidden>You opened a shared stall: <b></b>. Turn it around, change anything, or continue to get all five concepts.</p>
+      <form class="card" id="brief" novalidate>
+        <div class="count"><span id="count">Question 1 of 8</span><b id="part">Floor</b></div>
+        <ol class="prog" id="prog" aria-label="Progress"></ol>
+
+        <fieldset class="q" data-q="size"><legend>How big is your stall?</legend>
+          <div class="chips presets"><button type="button" class="chip" data-w="3" data-d="3"><span>3 × 3 m</span></button><button type="button" class="chip" data-w="6" data-d="3"><span>6 × 3 m</span></button><button type="button" class="chip" data-w="6" data-d="6"><span>6 × 6 m</span></button><button type="button" class="chip" data-w="9" data-d="6"><span>9 × 6 m</span></button><button type="button" class="chip" data-w="9" data-d="9"><span>9 × 9 m</span></button><button type="button" class="chip" data-w="12" data-d="9"><span>12 × 9 m</span></button></div>
+          <div class="row"><label class="field">Width (front), in metres<input type="number" name="w" value="6" min="2" max="30" step="0.5" inputmode="decimal"></label>
+          <label class="field">Depth, in metres<input type="number" name="d" value="3" min="2" max="30" step="0.5" inputmode="decimal"></label></div></fieldset>
+
+        <fieldset class="q" data-q="sides"><legend>How many sides face the aisle?</legend><div class="chips"><label class="chip"><input type="radio" name="sides" value="1"><span><i class="plan p1"></i>One side open</span></label><label class="chip"><input type="radio" name="sides" value="2" checked><span><i class="plan p2"></i>Two side open, a corner</span></label><label class="chip"><input type="radio" name="sides" value="3"><span><i class="plan p3"></i>Three side open</span></label><label class="chip"><input type="radio" name="sides" value="4"><span><i class="plan p4"></i>Four side open, an island</span></label></div></fieldset>
+
+        <fieldset class="q" data-q="type"><legend>How should it be built?</legend><div class="chips"><label class="chip"><input type="radio" name="type" value="custom" checked><span>Custom built</span></label><label class="chip"><input type="radio" name="type" value="modular"><span>Modular system</span></label><label class="chip"><input type="radio" name="type" value="shell"><span>Shell scheme</span></label><label class="chip"><input type="radio" name="type" value="double"><span>Double decker</span></label></div></fieldset>
+
+        <fieldset class="q" data-q="brand"><legend>What name goes on the stall?</legend>
+          <div class="row"><label class="field grow">Brand name<input type="text" name="brand" maxlength="22" placeholder="For example, Nordwind" autocomplete="organization"></label>
+          <label class="field color">Brand colour<input type="color" name="color" value="#bc254a"></label></div>
+          <div class="sw" id="sw"><span>Quick colours</span></div>
+          <div class="logobox" id="logobox"><img id="logo-prev" alt="Your logo" hidden><input type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><label for="logo" class="pill" id="logo-label">Upload your logo</label><button type="button" class="textbtn" id="logo-clear" hidden style="align-self:center">Remove</button><span id="logo-msg" style="flex-basis:100%">PNG, JPG, WebP or SVG. It stays in your browser until you send the design.</span></div></fieldset>
+
+        <fieldset class="q" data-q="mood"><legend>What look suits your brand?</legend><div class="chips"><label class="chip"><input type="radio" name="mood" value="bold" checked><span>Bold colour</span></label><label class="chip"><input type="radio" name="mood" value="minimal"><span>Clean white</span></label><label class="chip"><input type="radio" name="mood" value="luxe"><span>Dark premium</span></label><label class="chip"><input type="radio" name="mood" value="tech"><span>Tech glow</span></label><label class="chip"><input type="radio" name="mood" value="natural"><span>Warm wood</span></label></div></fieldset>
+
+        <fieldset class="q" data-q="needs"><legend>What do you need inside?</legend><div class="chips"><label class="chip"><input type="checkbox" name="need" value="reception" checked><span>Reception counter</span></label><label class="chip"><input type="checkbox" name="need" value="led" checked><span>LED video wall</span></label><label class="chip"><input type="checkbox" name="need" value="display" checked><span>Product display</span></label><label class="chip"><input type="checkbox" name="need" value="meeting"><span>Meeting area</span></label><label class="chip"><input type="checkbox" name="need" value="storage"><span>Storage room</span></label><label class="chip"><input type="checkbox" name="need" value="lounge"><span>Lounge seating</span></label><label class="chip"><input type="checkbox" name="need" value="hanging"><span>Hanging sign</span></label></div>
+          <p class="fine">Watch the open floor figure under the stall. It shows how much room is left for visitors.</p></fieldset>
+
+        <fieldset class="q" data-q="show"><legend>Which exhibition is it for?</legend>
+          <label class="field">Exhibition name<input type="text" name="show" maxlength="60" placeholder="For example, Auto Expo"></label>
+          <div class="row"><label class="field grow">City<input type="text" name="city" maxlength="40" autocomplete="address-level2"></label>
+          <label class="field grow">Opening date<input type="date" name="date"></label></div>
+          <p class="note" id="d-note" aria-live="polite"></p></fieldset>
+
+        <fieldset class="q" data-q="contact"><legend>Where should we send your designs?</legend>
+          <div class="row"><label class="field grow">Your name<input type="text" name="name" autocomplete="name"></label>
+          <label class="field grow">Company<input type="text" name="company" autocomplete="organization"></label></div>
+          <div class="row"><label class="field grow">Work email<input type="email" name="email" autocomplete="email" placeholder="name@company.com"></label>
+          <label class="field grow">Phone<input type="tel" name="phone" autocomplete="tel"></label></div>
+          <label class="field">Budget, optional<select name="budget"><option value="">Select a budget range</option><option>Under ₹2 lakh</option><option>₹2–5 lakh</option><option>₹5–10 lakh</option><option>₹10–25 lakh</option><option>Above ₹25 lakh</option><option>Not decided yet</option></select></label>
+          <p class="err" role="alert" hidden></p>
+          <p class="fine">By continuing you agree to be contacted about this stall. See our <a href="https://designmystall.com/privacy-policy/">privacy policy</a>.</p></fieldset>
+
+        <div class="nav"><button type="button" class="btn line" id="back" hidden>Back</button><button type="button" class="btn" id="next">Next</button><small id="tip">or press Enter</small></div>
+      </form>
+
+      <div class="card" id="results" hidden>
+        <h2 id="r-title" tabindex="-1" style="font-size:1.9rem">Pick the one you like</h2>
+        <div class="r-tools"><button type="button" class="pill" id="cmp" aria-pressed="false">Compare two concepts</button><button type="button" class="pill" id="swap">Swap A and B</button></div>
+        <p class="fine" id="cmp-tip" hidden>A is your pick. Tap another concept to put it on the right as B.</p>
+        <div class="pickme" id="pickme" role="group" aria-label="Five concepts"></div>
+        <ul class="feats" id="r-feats"></ul>
+        <div class="nav" id="r-actions"><button type="button" class="btn acc" id="send">Email me this design</button><button type="button" class="btn line" id="pdf">Save design sheet as PDF</button><button type="button" class="btn line" id="png">Download image</button><button type="button" class="btn line" data-act="link">Copy share link</button><a class="btn line" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+        <div class="done" id="done" role="status" hidden></div>
+        <button type="button" class="textbtn" id="edit">Change my answers</button>
+      </div>
+    </div>
+
+    <div class="hall" id="hall">
+      <i class="beam a" aria-hidden="true"></i><i class="beam b" aria-hidden="true"></i>
+      <div class="top">
+        <div class="sign" aria-live="polite"><b id="s-brand">Your stall</b><span id="s-size">6 × 3 m</span></div>
+        <div class="views" role="group" aria-label="View"><button type="button" data-view="3d" aria-pressed="true">3D</button><button type="button" data-view="aisle" aria-pressed="false">Aisle view</button><button type="button" data-view="plan" aria-pressed="false">Floor plan</button><button type="button" data-view="blue" aria-pressed="false">Blueprint</button></div>
+      </div>
+      <div class="stages" id="stages"><div class="stage" id="stage"></div><div class="stage" id="stage2" hidden></div><span class="tagc" id="tag1" hidden></span><span class="tagc" id="tag2" hidden></span></div>
+      <div class="stats"><span><b id="st-area">18 sq m</b>floor area</span><span><b id="st-tall">3.2 m</b>tallest point</span><span><b id="st-open">0 sq m</b>open floor for visitors<div class="meter" aria-hidden="true"><i id="st-meter"></i></div></span><span class="hint" id="hint">Drag to rotate. Drag up or down to tilt.</span></div>
+      <p class="cap" id="s-msg" aria-live="polite">Visitors walk past here</p>
+    </div>
+  </section>
+</div>
+
+
+<section class="band" id="only"><div class="inkband" style="padding:clamp(56px,7vw,100px) 0"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Only in this designer</span><h2>Six things you will not find in an ordinary stall configurator.</h2></div>
+  <div class="only"><div><i>01</i><b>Five concepts, not one</b><p>Your answers produce five different stalls on the same plot. Pick the one you like in one tap.</p></div><div><i>02</i><b>Your logo on the stall</b><p>Upload your logo and see it on the back wall, the counter and the design sheet.</p></div><div><i>03</i><b>Compare side by side</b><p>Put two concepts next to each other. They turn together, so you compare like for like.</p></div><div><i>04</i><b>Aisle view</b><p>See the stall at eye level, the way a visitor sees it walking past.</p></div><div><i>05</i><b>A link that opens in 3D</b><p>Send one link. Your manager opens the same stall on a phone and turns it around.</p></div><div><i>06</i><b>Open floor meter</b><p>Shows how much of the plot is left for people to stand and walk, as you add furniture.</p></div></div>
+  <div class="cta-row" style="margin-top:28px"><a class="btn acc" href="#build">Build my stall</a><button type="button" class="btn ghost" data-surprise><i class="dice" aria-hidden="true"></i>Surprise me</button></div>
+</div></div></section>
+
+<section class="band" id="sizes"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Sizes</span><h2>Start from a common size.</h2><p class="lede" style="margin-top:0">Tap a plot to load it into the designer. You can change every answer afterwards.</p></div>
+  <div class="sizes" id="sizegrid"></div>
+</div></section>
+
+<section class="band" id="layouts"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Stall layouts</span><h2>Four layouts, decided by how many sides face the aisle.</h2>
+  <p class="lede" style="margin-top:0">The space you book fixes the layout. Tap one to see it built on the show floor.</p></div>
+  <div class="grid4"><button type="button" class="cardx lift" data-load="w=6&d=3&sides=1"><div class="art" data-stall="w=6&d=3&sides=1"></div><small>Inline or row stall</small><h3>One side open stall</h3><p>A one side open stall has walls on three sides and faces a single aisle. It is the most common and most economical position on an exhibition floor.</p><small>Typical size: 9 to 18 sq m</small><span class="more">Build this layout</span></button><button type="button" class="cardx lift" data-load="w=6&d=4&sides=2"><div class="art" data-stall="w=6&d=4&sides=2"></div><small>Corner stall</small><h3>Two side open stall</h3><p>A two side open stall sits on a corner where two aisles meet, with walls on the remaining two sides. It draws visitors from two directions while keeping a back wall and a side wall for branding.</p><small>Typical size: 12 to 36 sq m</small><span class="more">Build this layout</span></button><button type="button" class="cardx lift" data-load="w=8&d=6&sides=3"><div class="art" data-stall="w=8&d=6&sides=3&need=reception,led,display,meeting"></div><small>Peninsula or end-cap stall</small><h3>Three side open stall</h3><p>A three side open stall is open to aisles on three sides and shares only its back wall with a neighbour. It usually stands at the end of a row and is visible from most of the hall.</p><small>Typical size: 36 to 72 sq m</small><span class="more">Build this layout</span></button><button type="button" class="cardx lift" data-load="w=9&d=9&sides=4"><div class="art" data-stall="w=9&d=9&sides=4&need=reception,led,display,lounge,meeting"></div><small>Island stall</small><h3>Four side open stall</h3><p>A four side open stall stands on its own with aisles on all four sides and no shared walls. It gives the highest visibility in the hall and the most freedom in design.</p><small>Typical size: 54 sq m and above</small><span class="more">Build this layout</span></button></div>
+</div></section>
+
+<section class="band" id="builds"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Build styles</span><h2>Then choose how the stall is built.</h2></div>
+  <div class="grid4"><button type="button" class="cardx dark lift" data-load="w=3&d=3&sides=1&type=shell"><div class="art" data-stall="w=3&d=3&sides=1&type=shell" data-dark></div><span class="num">01</span><h3>Shell scheme stall</h3><p>A shell scheme stall is a ready-made stall supplied by the exhibition organiser: an aluminium frame with white wall panels, a fascia board carrying your company name, carpet and basic lighting.</p><span class="more">Try it</span></button><button type="button" class="cardx dark lift" data-load="w=6&d=4&sides=2&type=modular"><div class="art" data-stall="w=6&d=4&sides=2&type=modular" data-dark></div><span class="num">02</span><h3>Modular system stall</h3><p>A modular stall is built from a reusable frame system with printed fabric or panel graphics that can be reconfigured for different stall sizes.</p><span class="more">Try it</span></button><button type="button" class="cardx dark lift" data-load="w=6&d=6&sides=3&type=custom"><div class="art" data-stall="w=6&d=6&sides=3&type=custom" data-dark></div><span class="num">03</span><h3>Custom built stall</h3><p>A custom built stall is designed and fabricated from scratch for one brand, usually on raw (bare) space booked without a shell scheme.</p><span class="more">Try it</span></button><button type="button" class="cardx dark lift" data-load="w=9&d=7&sides=2&type=double"><div class="art" data-stall="w=9&d=7&sides=2&type=double" data-dark></div><span class="num">04</span><h3>Double decker stall</h3><p>A double decker stall has two storeys: products and reception on the ground floor, and a meeting or hospitality deck above.</p><span class="more">Try it</span></button></div>
+</div></section>
+
+<section class="band" id="after"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">After you pick</span><h2>Your choice starts a real job on our side.</h2></div>
+  <ol class="steps">
+    <li><h3>The design lands in two inboxes</h3><p>You get the concept image and its specification by email. Our stall manager gets the same copy with your full brief.</p></li>
+    <li><h3>Our stall manager calls you</h3><p>We confirm the venue rules, your plot and anything the sketch could not know, then send a quote.</p></li>
+    <li><h3>We draw it properly and build it</h3><p>Our designers turn the concept into final drawings, and our team fabricates and installs it at the show.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="sheetinfo"><div class="tint" style="padding:clamp(56px,7vw,100px) 0"><div class="wrap split">
+  <div><span class="eyebrow">What you get</span><h2 style="margin-top:12px">A design sheet your whole team can read.</h2>
+    <ul class="ticks"><li>The stall in 3D and as a dimensioned floor plan</li><li>Layout, build style, size, area and look</li><li>Open floor left for visitors, in sq m and percent</li><li>Every element in the concept, from reception to hanging sign</li><li>PDF, PNG image and a share link</li></ul>
+    <a class="btn" href="#build">Create my design sheet</a></div>
+  <div class="mock" aria-hidden="true"><header><b>designmystall</b><span>Concept design sheet</span></header>
+    <div class="two"><div class="art" data-stall="w=9&d=6&sides=2&v=0&mood=bold&need=reception,led,display,meeting,storage" data-people data-plot></div><div class="art" data-stall="w=9&d=6&sides=2&v=0&need=reception,led,display,meeting,storage" data-mode="plan"></div></div>
+    <dl><div><dt>Layout</dt><dd>Two side open</dd></div><div><dt>Build style</dt><dd>Custom built</dd></div><div><dt>Size</dt><dd>9 × 6 m</dd></div><div><dt>Area</dt><dd>54 sq m</dd></div><div><dt>Concept</dt><dd>Landmark</dd></div><div><dt>Look</dt><dd>Bold colour</dd></div></dl></div>
+</div></div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Questions</span><h2>Asked before every first stall.</h2></div>
+  <div class="faq"><details open><summary>Is the stall designer free to use?</summary><p>Yes. The designer runs in your browser and is free. To see the five concepts you fill in a short form so our team can follow up on your design.</p></details><details><summary>Is this the final fabrication drawing?</summary><p>No. It is a concept layout that shows the stall type, size, elements and colours you want. Our designers use it as the brief for detailed 3D design, working drawings and a quote.</p></details><details><summary>Can I see my own logo on the stall?</summary><p>Yes. Upload a PNG, JPG, WebP or SVG on the brand question and it appears on the walls, the counter and the design sheet. The file stays in your browser until you send the design.</p></details><details><summary>Can I send the stall to a colleague?</summary><p>Yes. Copy share link gives you a link that opens the same stall in 3D on any phone or computer. You can also share it on WhatsApp in one tap.</p></details><details><summary>Can I change the design afterwards?</summary><p>Yes. Choose Change my answers, adjust the stall and pick again. Your stall answers are also kept in your browser, so they are there when you come back on the same device.</p></details><details><summary>How much does an exhibition stall cost?</summary><p>Cost depends on the stall size, build style, materials, audio-visual equipment and the city of the exhibition. Share your design through the designer and our team will send a quote for that exact layout.</p></details><details><summary>When should I start planning my stall?</summary><p>Start as soon as your space is confirmed. Custom built and double decker stalls need time for design approval, organiser approval and fabrication before the show opens, while shell scheme stalls mainly need graphics and furniture.</p></details></div>
+</div></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<section id="sheet" aria-hidden="true"></section>
+
+</main>
+<section class="cta"><div class="wrap">
+  <div><small>Two minutes, no sign-up</small><h2>See your stall before you brief anyone.</h2></div>
+  <div class="cta-row"><a class="btn" href="#build">Build my stall</a><button type="button" class="btn ghost" data-surprise><i class="dice" aria-hidden="true"></i>Surprise me</button></div>
+</div></section>
+<footer class="site"><div class="wrap"><div class="base" style="border-top:0;padding-top:26px"><span>© 2026 Design My Stall, by Coalesce Eventz. Concept sketches are indicative; final drawings are prepared by our design team.</span><span><a href="https://designmystall.com/privacy-policy/">Privacy policy</a> &nbsp; <a href="https://designmystall.com/terms/">Terms of use</a></span></div></div></footer>
+<script>
+/* designmystall — parametric stall sketch engine (no dependencies).
+   Builds a stall from a brief (size, open sides, type, mood, brand) and draws it as rotatable SVG.
+   In the WordPress theme this file ships as assets/js/stall-engine.js. */
+(function (g) {
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const parse = c => {
+    if (c[0] === '#') { let h = c.slice(1); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    return c.match(/\d+/g).slice(0, 3).map(Number);
+  };
+  const shade = (c, f) => { const m = v => Math.round(clamp(f <= 1 ? v * f : v + (255 - v) * (f - 1), 0, 255)); const [r, gg, b] = parse(c); return `rgb(${m(r)},${m(gg)},${m(b)})`; };
+  const lum = c => { const [r, gg, b] = parse(c); return (.299 * r + .587 * gg + .114 * b) / 255; };
+  const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+
+  const CONCEPTS = [
+    { name: 'Landmark', line: 'Tall, and visible from across the hall.' },
+    { name: 'Open House', line: 'A wide entrance that is easy to walk into.' },
+    { name: 'Screen Wall', line: 'Your product film does the talking.' },
+    { name: 'Deal Room', line: 'Built around private conversations.' },
+    { name: 'Gallery', line: 'Every product gets its own spotlight.' }
+  ];
+  const TYPES = { custom: 'Custom built', modular: 'Modular system', shell: 'Shell scheme', double: 'Double decker' };
+  const SIDES = { 1: 'One side open', 2: 'Two side open', 3: 'Three side open', 4: 'Four side open' };
+  const MOODS = { bold: 'Bold colour', minimal: 'Clean white', luxe: 'Dark premium', tech: 'Tech glow', natural: 'Warm wood' };
+  const NEEDS = { reception: 'Reception counter', led: 'LED video wall', display: 'Product display', meeting: 'Meeting area', storage: 'Storage room', lounge: 'Lounge seating', hanging: 'Hanging sign' };
+
+  function palette(cfg, v) {
+    const c = cfg.color;
+    const p = ({
+      minimal: { floor: '#DEDAD3', wall: '#FAFAF7', furn: '#EEEAE3', dark: '#2B2D33' },
+      bold: { floor: shade(c, .42), wall: shade(c, 1.86), furn: '#FFFFFF', dark: shade(c, .3) },
+      luxe: { floor: '#2B2622', wall: '#3A342F', furn: '#4A423B', dark: '#171412' },
+      tech: { floor: '#1B2130', wall: '#2B3550', furn: '#3A4767', dark: '#0F131C' },
+      natural: { floor: '#C8A678', wall: '#F4EEE3', furn: '#E6D6BA', dark: '#4A3B2A' }
+    })[cfg.mood] || {};
+    p.accent = c;
+    p.feature = cfg.type === 'shell' ? '#F7F7F5' : [c, p.wall, p.dark, p.wall, shade(c, 1.6)][v];
+    return p;
+  }
+  const onWall = (wall, c) => lum(wall) > .62 ? (lum(c) < .62 ? c : '#14161c') : '#ffffff';
+
+  function build(cfg, v) {
+    const W = +cfg.w, D = +cfg.d, A = W * D, s = +cfg.sides, t = cfg.type, n = cfg.needs || {};
+    const p = palette(cfg, v), B = [], feats = [];
+    const brand = (cfg.brand || 'Your brand').trim() || 'Your brand';
+    const add = (grp, x, y, z, w, d, h, c, o) => { const b = Object.assign({ g: grp, x, y, z, w, d, h, c }, o || {}); B.push(b); return b; };
+    const T = (t === 'custom' || t === 'double') ? .16 : .08;
+    const fz = t === 'shell' ? .03 : .1;
+    const H = t === 'shell' ? 2.5 : t === 'double' ? 2.7 : (v === 0 ? 3.6 : 3.1);
+    const Hb = t === 'double' ? 5.3 : H;                       // back wall height
+    const txt = (face, fw, fh, col, o) => {                    // brand lettering on a top band
+      const band = Math.max(.3, fh - (o && o.clear || 2.3));
+      const size = clamp(Math.min(band * .5, fw * .8 / (brand.length * .58)), .12, .75);
+      return Object.assign({ face, kind: 'text', text: brand, size, cy: band / 2, fill: col }, o || {});
+    };
+
+    add('floor', 0, 0, 0, W, D, fz, p.floor);
+    if (t === 'custom' || t === 'double') feats.push('Raised wooden platform with edge lighting');
+    if (t === 'shell') feats.push('Organiser shell panels, upgraded with graphics');
+
+    const lw = s <= 2 ? T : 0, rw = s === 1 ? T : 0;           // side wall thickness in use
+    let xl = lw + .2, xr = W - rw - .2;                        // free span along the back wall
+
+    if (s < 4) {
+      add('wall', 0, D - T, fz, W, T, Hb, p.feature, { decals: [txt('f', W, Hb, onWall(p.feature, p.accent), Object.assign({}, t === 'double' ? { clear: 4.3 } : null, v === 0 && A >= 12 ? { cx: .38 } : null))] });
+      if (s <= 2) add('wall', 0, 0, fz, T, D - T, H, p.wall, { decals: [{ face: 'r', kind: 'rect', x: 0, y: H - .5, w: D - T, h: .22, fill: p.accent }] });
+      if (s === 1) add('wall', W - T, 0, fz, T, D - T, H, p.wall);
+    }
+
+    /* structure by build type */
+    if (t === 'shell' && s < 4) {
+      add('struct', 0, 0, fz + 2.2, W, .05, .3, '#FFFFFF', { decals: [{ face: 'f', kind: 'text', text: brand, size: clamp(W * .7 / (brand.length * .58), .1, .18), cy: .15, fill: lum(p.accent) < .62 ? p.accent : '#14161c' }] });
+      if (s >= 2) add('struct', W - .06, 0, fz, .06, .06, 2.2, '#C9CDD3');
+      if (s === 3) add('struct', 0, 0, fz, .06, .06, 2.2, '#C9CDD3');
+    }
+    if (t === 'modular') {
+      const al = '#B9BEC7', ph = H + .35;
+      [[0, 0], [W - .08, 0], [0, D - .08], [W - .08, D - .08]].forEach(q => add('struct', q[0], q[1], fz, .08, .08, ph, al));
+      add('struct', 0, 0, fz + ph - .1, W, .08, .1, al); add('struct', 0, D - .08, fz + ph - .1, W, .08, .1, al);
+      add('struct', 0, .08, fz + ph - .1, .08, D - .16, .1, al); add('struct', W - .08, .08, fz + ph - .1, .08, D - .16, .1, al);
+      feats.push('Reusable aluminium frame with printed fabric walls');
+    }
+    if (t === 'double' && s < 4) {
+      const dy = D * .5, dz = fz + 2.7;
+      add('struct', 0, dy, dz, W, D - dy - T, .2, p.furn);
+      add('struct', 0, dy, dz + .2, W, .04, 1, '#BFE3F5', { op: .32, glass: 1 });
+      add('struct', W - .15, dy, fz, .15, .15, 2.7, p.dark); if (s === 3) add('struct', W * .45, dy, fz, .15, .15, 2.7, p.dark);
+      const st = 9, sx = lw + .05;
+      for (let i = 0; i < st; i++) add('struct', sx, dy - (st - i) * .3, fz, .95, .3, (i + 1) * .3, shade(p.furn, .92));
+      add('furn', W * .5, dy + (D - dy) * .35, dz + .2, .8, .8, .74, p.furn);
+      add('furn', W * .5 - .5, dy + (D - dy) * .35 + .2, dz + .2, .36, .36, .45, p.accent);
+      add('furn', W * .5 + .95, dy + (D - dy) * .35 + .2, dz + .2, .36, .36, .45, p.accent);
+      feats.push('Upper deck with staircase and glass railing'); xl = Math.max(xl, sx + 1.1);
+    }
+
+    if (s === 4) return island();
+
+    /* storage, back-right corner */
+    let stz = 0;
+    if (n.storage && A >= 9) {
+      stz = A >= 24 ? 1.5 : 1;
+      add('furn', W - rw - stz, D - T - stz, fz, stz, stz, Math.min(H, 2.6), p.wall, { decals: [{ face: 'f', kind: 'rect', x: stz / 2 - .38, y: Math.min(H, 2.6) - 2.05, w: .76, h: 2.05, fill: shade(p.wall, lum(p.wall) > .5 ? .86 : 1.25) }] });
+      xr = W - rw - stz - .2; feats.push(`Lockable storage room, ${stz} × ${stz} m`);
+    }
+    /* meeting */
+    let cab = 0;
+    if (n.meeting) {
+      if ((v === 3 || A >= 30) && Math.min(W, D) >= 4 && t !== 'double') {
+        cab = clamp(Math.min(W, D) * .4, 1.8, 3); const cx = lw, cy = D - T - cab, gl = '#BFE3F5';
+        add('furn', cx + cab * .3, cy + cab * .35, fz, cab * .4, cab * .4, .74, p.furn);
+        add('furn', cx + cab * .1, cy + cab * .45, fz, .34, .34, .45, p.accent);
+        add('furn', cx + cab * .78, cy + cab * .45, fz, .34, .34, .45, p.accent);
+        add('furn', cx, cy - .05, fz, cab, .05, 2.4, gl, { op: .3, glass: 1 });
+        add('furn', cx + cab, cy, fz, .05, cab, 2.4, gl, { op: .3, glass: 1 });
+        xl = cx + cab + .25; feats.push(`Glass meeting cabin, ${cab.toFixed(1)} × ${cab.toFixed(1)} m`);
+      } else {
+        const mx = W * .34, my = D * .5;
+        add('furn', mx, my, fz, .8, .8, .74, p.furn);
+        [[-.45, .22], [.9, .22], [.22, -.45], [.22, .9]].forEach(q => add('furn', mx + q[0], my + q[1], fz, .36, .36, .45, p.accent));
+        feats.push('Meeting table for four');
+      }
+    }
+    /* LED wall */
+    if (n.led && xr - xl >= 1) {
+      const span = xr - xl, w = v === 2 ? span : clamp(W * .45, 1, Math.min(4, span)), h = clamp((v === 2 ? H - 1.6 : 1.2), .8, H - 1.4);
+      add('furn', xl + (span - w) / 2, D - T - .07, fz + .85, w, .07, h, '#0E1118', { decals: [{ face: 'f', kind: 'screen' }] });
+      feats.push(`LED video wall, ${w.toFixed(1)} × ${h.toFixed(1)} m`);
+    }
+    /* reception */
+    const recRight = v === 2 || v === 4, recMid = v === 1;
+    if (n.reception) {
+      const w = clamp(W * .3, 1, 2.2), x = recMid ? (W - w) / 2 : recRight ? W - rw - w - .45 : lw + .45, y = recMid ? .55 : .4;
+      const cc = cfg.mood === 'minimal' || cfg.mood === 'natural' ? p.accent : p.furn;
+      add('furn', x, y, fz, w, .5, 1, cc, { decals: [{ face: 'f', kind: 'text', text: brand, size: clamp(w * .7 / (brand.length * .58), .07, .16), cy: .5, fill: onWall(cc, p.accent) }] });
+      add('furn', x - .04, y - .04, fz + 1, w + .08, .58, .05, shade(cc, lum(cc) > .5 ? .8 : 1.5));
+      feats.push(`Reception counter, ${w.toFixed(1)} m`);
+    }
+    /* product display along the right */
+    if (n.display) {
+      const y0 = recRight ? 1.5 : (v === 0 && A >= 12 ? 1.3 : .6), y1 = D - T - (stz ? stz + .5 : .6), k = clamp(Math.floor((y1 - y0) / 1) + 1, 0, 5), x = W - rw - .85;
+      for (let i = 0; i < k && y1 > y0 - .01; i++) {
+        const y = k === 1 ? y0 : y0 + i * (y1 - y0 - .5) / Math.max(1, k - 1);
+        add('furn', x, y, fz, .5, .5, .9, p.furn); add('furn', x + .12, y + .12, fz + .9, .26, .26, .26, shade(p.accent, 1.25));
+      }
+      if (k > 0) feats.push(`${k} lit product plinth${k > 1 ? 's' : ''}`);
+    }
+    /* lounge along the left */
+    if (n.lounge && A >= 15 && D >= 4 && t !== 'double') {
+      const y = clamp(cab ? D - T - cab - 2 : D * .42, 1.1, D - 2), x = lw + .2;
+      if (!cab || y >= 1.1) {
+        add('furn', x, y, fz, .16, 1.6, .8, p.dark); add('furn', x + .16, y, fz, .62, 1.6, .42, shade(p.accent, .9));
+        add('furn', x + 1.15, y + .5, fz, .55, .55, .34, p.furn); feats.push('Lounge seating with coffee table');
+      }
+    }
+    /* concept signatures */
+    if (v === 0 && A >= 12) { add('struct', W - rw - .75, .15, fz, .6, .6, H + .9, p.accent, { decals: [{ face: 'f', kind: 'text', text: brand, size: clamp(.5 / (brand.length * .58), .05, .13), cy: .45, fill: onWall(p.accent, p.accent) }] }); feats.push(`Brand totem, ${(H + .9).toFixed(1)} m tall`); }
+    if (v === 1 && t !== 'shell') {
+      const pc = p.accent, x1 = lw, x2 = W - rw - .25;
+      add('struct', x1, 0, fz, .25, .25, H, pc); add('struct', x2, 0, fz, .25, .25, H, pc);
+      add('struct', x1, 0, fz + H, x2 + .25 - x1, .25, .45, pc, { decals: [{ face: 'f', kind: 'text', text: brand, size: clamp((x2 - x1) * .7 / (brand.length * .58), .1, .26), cy: .225, fill: onWall(pc, pc) }] });
+      feats.push('Entrance portal with brand lettering');
+    }
+    if (v === 4 && t !== 'modular') {
+      [.3, .7].forEach(f => { add('struct', 0, D * f, fz + H + .15, W, .08, .08, '#B9BEC7'); for (let i = 1; i < 4; i++) add('struct', W * i / 4 - .08, D * f - .04, fz + H, .16, .16, .15, '#22252B'); });
+      feats.push('Overhead light bars with spotlights');
+    }
+    if ((cfg.mood === 'natural' || v === 4) && v !== 0 && v !== 1) {
+      const px = recRight ? lw + .3 : W - rw - .65; add('furn', px, .25, fz, .34, .34, .34, '#D9D2C5'); add('furn', px - .04, .21, fz + .34, .42, .42, .75, '#3E8E5A'); feats.push('Planters');
+    }
+    if (n.hanging) ring(Hb + fz + .9);
+    return done();
+
+    function ring(z) {
+      const w = W * .5, d = D * .5, x = (W - w) / 2, y = (D - d) / 2, th = .06, h = .55, c = p.accent, f = onWall(c, c);
+      const tx = (face, fw) => [{ face, kind: 'text', text: brand, size: clamp(fw * .75 / (brand.length * .58), .08, .3), cy: h / 2, fill: f }];
+      add('struct', x, y, z, w, th, h, c, { decals: tx('f', w) }); add('struct', x, y + d - th, z, w, th, h, c, { decals: tx('b', w) });
+      add('struct', x, y + th, z, th, d - 2 * th, h, c, { decals: tx('l', d) }); add('struct', x + w - th, y + th, z, th, d - 2 * th, h, c, { decals: tx('r', d) });
+      feats.push('Hanging sign, rigged from the hall ceiling');
+    }
+    function island() {
+      const cw = clamp(W * .3, 1.2, 3), cd = clamp(D * .3, 1.2, 3), cx = (W - cw) / 2, cy = (D - cd) / 2, ch = v === 0 ? 4 : 3.4, fc = p.feature;
+      const tc = onWall(fc, p.accent);
+      add('wall', cx, cy, fz, cw, cd, ch, fc, { decals: [txt('f', cw, ch, tc, { clear: ch - .7 }), txt('b', cw, ch, tc, { clear: ch - .7 }), txt('l', cd, ch, tc, { clear: ch - .7 }), txt('r', cd, ch, tc, { clear: ch - .7 })] });
+      feats.push(n.storage ? 'Central tower with storage room inside' : 'Central brand tower');
+      if (n.led) { add('furn', cx + .15, cy - .07, fz + .85, cw - .3, .07, 1.3, '#0E1118', { decals: [{ face: 'f', kind: 'screen' }] }); feats.push(`LED video wall, ${(cw - .3).toFixed(1)} × 1.3 m`); }
+      if (n.reception) {
+        const w = clamp(W * .25, 1, 2), cc = p.furn;
+        add('furn', .5, .45, fz, w, .5, 1, cc, { decals: [{ face: 'f', kind: 'text', text: brand, size: clamp(w * .7 / (brand.length * .58), .07, .16), cy: .5, fill: onWall(cc, p.accent) }] });
+        add('furn', W - w - .5, D - .95, fz, w, .5, 1, cc); feats.push('Two reception counters on opposite corners');
+      }
+      if (n.display) { const k = clamp(Math.floor(D / 1.6), 1, 5); for (let i = 0; i < k; i++) { const y = .6 + i * (D - 1.7) / Math.max(1, k - 1 || 1); add('furn', W - 1, y, fz, .5, .5, .9, p.furn); add('furn', W - .88, y + .12, fz + .9, .26, .26, .26, shade(p.accent, 1.25)); } feats.push(`${k} lit product plinth${k > 1 ? 's' : ''}`); }
+      if (n.lounge && cx > 1.6) { add('furn', .3, D * .5 - .8, fz, .16, 1.6, .8, p.dark); add('furn', .46, D * .5 - .8, fz, .62, 1.6, .42, shade(p.accent, .9)); feats.push('Lounge seating'); }
+      if (n.meeting && cy > 1.7) { const mx = cx + cw * .5 - .4, my = D - cy * .5 - .4; add('furn', mx, my, fz, .8, .8, .74, p.furn); [[-.45, .22], [.9, .22]].forEach(q => add('furn', mx + q[0], my + q[1], fz, .36, .36, .45, p.accent)); feats.push('Meeting table'); }
+      ring(ch + fz + .9);
+      return done();
+    }
+    function done() { return { W, D, boxes: B, features: feats, v, name: CONCEPTS[v].name, line: CONCEPTS[v].line, palette: p }; }
+  }
+
+  const STAGE = { floor: 1, wall: 2, struct: 3, furn: 5 };
+  let uid = 0;
+
+  function svgOf(model, o) {
+    o = Object.assign({ plot: false, people: false, logo: null, tape: '#bc254a', figure: '#f3f3f0', yaw: -.55, pitch: .52, mode: 'solid', animate: false, stage: 9, paper: '#1d3f94', line: '#ffffff', dims: false, shadow: 'rgba(0,0,0,.22)', accent: '#888' }, o);
+    const W = model.W, D = model.D, id = 'g' + (++uid);
+    const boxes = model.boxes.filter(b => STAGE[b.g] <= o.stage);
+    const Hm = Math.max(3, ...boxes.map(b => b.z + b.h));
+    const cs = Math.cos(o.yaw), sn = Math.sin(o.yaw), sp = Math.sin(o.pitch), cp = Math.cos(o.pitch);
+    const diag = Math.hypot(W, D), VW = 800, VH = 600, pad = o.dims ? 150 : 90;
+    const S = Math.min((VW - pad) / diag, (VH - pad) / (diag * sp + Hm * cp));
+    const cx = W / 2, cy = D / 2, oy = VH / 2 + Hm * cp * S / 2;
+    const P = (x, y, z) => [VW / 2 + ((x - cx) * cs - (y - cy) * sn) * S, oy + (-((x - cx) * sn + (y - cy) * cs) * sp - z * cp) * S];
+    const V = (x, y, z) => [(x * cs - y * sn) * S, (-(x * sn + y * cs) * sp - z * cp) * S];
+    const cam = [-cp * sn, -cp * cs, sp];
+    const pts = a => a.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+    const wire = o.mode === 'wire';
+
+    const floor = boxes.filter(b => b.g === 'floor'), rest = boxes.filter(b => b.g !== 'floor'), n = rest.length;
+    const rel = (a, b) => {
+      const e = 1e-6;
+      if (a.x + a.w <= b.x + e) return cam[0] < 0 ? 1 : -1; if (b.x + b.w <= a.x + e) return cam[0] < 0 ? -1 : 1;
+      if (a.y + a.d <= b.y + e) return cam[1] < 0 ? 1 : -1; if (b.y + b.d <= a.y + e) return cam[1] < 0 ? -1 : 1;
+      if (a.z + a.h <= b.z + e) return -1; if (b.z + b.h <= a.z + e) return 1; return 0;
+    };
+    const out = rest.map(() => []), indeg = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const r = rel(rest[i], rest[j]); if (r < 0) { out[i].push(j); indeg[j]++; } else if (r > 0) { out[j].push(i); indeg[i]++; } }
+    const depth = rest.map(b => -((b.x + b.w / 2) * cam[0] + (b.y + b.d / 2) * cam[1] + (b.z + b.h / 2) * cam[2]));
+    const used = new Array(n).fill(false), order = [];
+    for (let k = 0; k < n; k++) {
+      let best = -1, any = -1;
+      for (let i = 0; i < n; i++) if (!used[i]) { if (any < 0 || depth[i] > depth[any]) any = i; if (indeg[i] === 0 && (best < 0 || depth[i] > depth[best])) best = i; }
+      if (best < 0) best = any; used[best] = true; order.push(rest[best]); out[best].forEach(j => indeg[j]--);
+    }
+
+    const parts = [];
+    parts.push(`<defs><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(o.accent, 1.35)}"/><stop offset=".55" stop-color="${o.accent}"/><stop offset="1" stop-color="${shade(o.accent, .45)}"/></linearGradient><filter id="${id}b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>`);
+    if (!wire && o.shadow && floor.length) parts.push(`<polygon points="${pts([P(-.25, -.35, 0), P(W + .3, -.35, 0), P(W + .3, D + .2, 0), P(-.25, D + .2, 0)])}" fill="${o.shadow}" filter="url(#${id}b)"/>`);
+
+    if (o.plot) parts.push(`<polygon points="${pts([P(-.45, -.45, 0), P(W + .45, -.45, 0), P(W + .45, D + .45, 0), P(-.45, D + .45, 0)])}" fill="none" stroke="${o.tape}" stroke-width="2.5" stroke-dasharray="14 9" stroke-linejoin="round"/>`);
+    const face = (a, c, f, b) => wire
+      ? `<polygon points="${pts(a)}" fill="${o.paper}" fill-opacity="${b.glass ? .35 : 1}" stroke="${o.line}" stroke-width="1.1" stroke-linejoin="round"/>`
+      : `<polygon points="${pts(a)}" fill="${shade(c, f)}" stroke="${shade(c, f * .88)}" stroke-width=".6" stroke-linejoin="round"${b.op ? ` opacity="${b.op}"` : ''}/>`;
+
+    const drawBox = (b, i) => {
+      const { x, y, z, w, d, h, c } = b, z1 = z + h; let sv = '';
+      if (cam[1] > 0) sv += face([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z1), P(x, y + d, z1)], c, .7, b);
+      else sv += face([P(x, y, z), P(x + w, y, z), P(x + w, y, z1), P(x, y, z1)], c, .93, b);
+      if (cam[0] > 0) sv += face([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z1), P(x + w, y, z1)], c, .78, b);
+      else sv += face([P(x, y, z), P(x, y + d, z), P(x, y + d, z1), P(x, y, z1)], c, .85, b);
+      sv += face([P(x, y, z1), P(x + w, y, z1), P(x + w, y + d, z1), P(x, y + d, z1)], c, lum(c) > .9 ? 1 : 1.07, b);
+      (b.decals || []).forEach(dc => {
+        const vis = { f: cam[1] < 0, b: cam[1] > 0, r: cam[0] > 0, l: cam[0] < 0 }[dc.face]; if (!vis) return;
+        if (dc.kind === 'text' && o.stage < 4) return;
+        const F = { f: [[x, y, z1], [1, 0, 0], w], r: [[x + w, y, z1], [0, 1, 0], d], l: [[x, y + d, z1], [0, -1, 0], d], b: [[x + w, y + d, z1], [-1, 0, 0], w] }[dc.face];
+        const og = P(...F[0]), u = V(...F[1]), dn = V(0, 0, -1), fw = F[2] * 100, fh = h * 100;
+        const mt = `matrix(${(u[0] / 100).toFixed(5)} ${(u[1] / 100).toFixed(5)} ${(dn[0] / 100).toFixed(5)} ${(dn[1] / 100).toFixed(5)} ${og[0].toFixed(2)} ${og[1].toFixed(2)})`;
+        let inner = '';
+        if (dc.kind === 'text' && o.logo && !wire) {
+          const lh = Math.min(dc.size * 170, fh * .8), lw = Math.min(lh * o.logo.r, fw * .8), hh = lw / o.logo.r, lx = (dc.cx || .5) * fw - lw / 2, ly = clamp(dc.cy * 100 - hh / 2, 2, Math.max(2, fh - hh - 2)), pd = Math.max(2.5, hh * .14);
+          inner = `<rect x="${(lx - pd).toFixed(1)}" y="${(ly - pd).toFixed(1)}" width="${(lw + 2 * pd).toFixed(1)}" height="${(hh + 2 * pd).toFixed(1)}" rx="${(pd * .8).toFixed(1)}" fill="#fff"/><use href="#dms-logo" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${lw.toFixed(1)}" height="${hh.toFixed(1)}"/>`;
+        } else if (dc.kind === 'text') inner = `<text x="${(dc.cx || .5) * fw}" y="${dc.cy * 100}" font-size="${dc.size * 100}" text-anchor="middle" dominant-baseline="central" font-weight="800" fill="${wire ? o.line : dc.fill}" style="font-family:var(--stall-font,system-ui,sans-serif);letter-spacing:-.01em">${esc(dc.text)}</text>`;
+        else if (dc.kind === 'rect') inner = wire ? `<rect x="${dc.x * 100}" y="${dc.y * 100}" width="${dc.w * 100}" height="${dc.h * 100}" fill="none" stroke="${o.line}" stroke-width="3" stroke-dasharray="10 8"/>` : `<rect x="${dc.x * 100}" y="${dc.y * 100}" width="${dc.w * 100}" height="${dc.h * 100}" fill="${dc.fill}"/>`;
+        else if (dc.kind === 'screen') inner = wire ? `<rect x="5" y="5" width="${fw - 10}" height="${fh - 10}" fill="none" stroke="${o.line}" stroke-width="3"/><path d="M5 5L${fw - 5} ${fh - 5}M${fw - 5} 5L5 ${fh - 5}" stroke="${o.line}" stroke-width="2" opacity=".6"/>` : `<rect x="5" y="5" width="${fw - 10}" height="${fh - 10}" fill="url(#${id}s)"/><rect x="5" y="5" width="${fw - 10}" height="${fh - 10}" fill="#fff" opacity=".08"/>`;
+        sv += `<g transform="${mt}">${inner}</g>`;
+      });
+      return `<g${o.animate && (!o.animStage || STAGE[b.g] >= o.animStage) ?` class="sb" style="animation-delay:${Math.min(i * 28, 1400)}ms"` : ''}>${sv}</g>`;
+    };
+    floor.forEach(b => parts.push(drawBox(b, 0)));
+    order.forEach(b => parts.push(drawBox(b, 1 + model.boxes.indexOf(b))));
+
+    if (o.people) [[W * .2, -1.05, 1.72], [W * .2 + .55, -1.3, 1.6], [W * .78, -1.15, 1.76]].filter((q, k) => W >= 4.5 || k !== 1).forEach(q => {
+      const a = P(q[0], q[1], .12), b = P(q[0], q[1], q[2] - .42), h = P(q[0], q[1], q[2] - .13);
+      parts.push(`<g opacity=".78"><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${o.figure}" stroke-width="${(.3 * S).toFixed(1)}" stroke-linecap="round"/><circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="${(.125 * S).toFixed(1)}" fill="${o.figure}"/></g>`);
+    });
+    if (o.dims) {
+      const L = o.line, f = 'font-family:var(--dim-font,inherit)';
+      const dim = (a, b, label) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return `<g stroke="${L}" stroke-width="1" fill="none"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/><circle cx="${a[0]}" cy="${a[1]}" r="2.5" fill="${L}"/><circle cx="${b[0]}" cy="${b[1]}" r="2.5" fill="${L}"/></g><text x="${m[0]}" y="${m[1] + 22}" text-anchor="middle" font-size="17" fill="${L}" style="${f}">${label}</text>`; };
+      const fy = cam[1] < 0 ? -.55 : D + .55, sx = cam[0] < 0 ? -.55 : W + .55;
+      parts.push(dim(P(0, fy, 0), P(W, fy, 0), W + ' m'), dim(P(sx, 0, 0), P(sx, D, 0), D + ' m'));
+    }
+    return `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(model.name)} stall concept, ${W} by ${D} metres">${parts.join('')}</svg>`;
+  }
+
+  /* mount a draggable view. get() returns {model, opts}. */
+  function mount(el, get, shared) {
+    const view = shared || { yaw: -.55, pitch: .52 }; let raf = 0, anim = false;
+    const draw = a => { anim = anim || !!a; if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const s = get(); if (!s || !s.model) return; el.innerHTML = svgOf(s.model, Object.assign({}, s.opts, view, { animate: anim })); anim = false; }); };
+    let drag = null;
+    el.style.touchAction = 'pan-y'; el.style.cursor = 'grab'; el.tabIndex = 0;
+    el.setAttribute('aria-label', 'Stall preview. Drag, or use the left and right arrow keys, to rotate.');
+    el.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch, tilt: e.pointerType === 'mouse' }; el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing'; el.dispatchEvent(new CustomEvent('stall:grab')); });
+    el.addEventListener('pointermove', e => { if (!drag) return; view.yaw = clamp(drag.yaw + (e.clientX - drag.x) * .008, -1.25, 1.25); if (drag.tilt && drag.pitch <= 1.3) view.pitch = clamp(drag.pitch + (e.clientY - drag.y) * .005, .12, 1.25); draw(); el.dispatchEvent(new CustomEvent('stall:turn')); });
+    const up = () => { drag = null; el.style.cursor = 'grab'; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { view.yaw = clamp(view.yaw + (e.key === 'ArrowLeft' ? -.12 : .12), -1.25, 1.25); draw(); el.dispatchEvent(new CustomEvent('stall:turn')); e.preventDefault(); } });
+    return { draw, view };
+  }
+
+  /* read a brief from any form that uses the shared field names */
+  function readForm(form) {
+    const fd = new FormData(form), v = k => (fd.get(k) || '').toString().trim();
+    const needs = {}; fd.getAll('need').forEach(k => needs[k] = true);
+    return {
+      w: clamp(parseFloat(v('w')) || 6, 2, 30), d: clamp(parseFloat(v('d')) || 3, 2, 30), sides: +v('sides') || 2,
+      type: v('type') || 'custom', mood: v('mood') || 'bold', color: v('color') || '#2456E6', brand: v('brand'), needs,
+      contact: { name: v('name'), email: v('email'), phone: v('phone'), show: v('show'), city: v('city'), date: v('date') }
+    };
+  }
+  const concepts = cfg => [0, 1, 2, 3, 4].map(v => build(cfg, v));
+  const specRows = (cfg, m) => [['Stall size', `${cfg.w} × ${cfg.d} m (${(cfg.w * cfg.d).toFixed(0)} sq m)`], ['Open sides', SIDES[cfg.sides]], ['Build type', TYPES[cfg.type]], ['Look', MOODS[cfg.mood]], ['Concept', `${m.name}. ${m.line}`]];
+  const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+  /* DEMO ONLY. In the WordPress theme this posts to admin-ajax.php (action: dms_submit_lead), which
+     saves a "Stall enquiry" in wp-admin and emails the chosen design to the visitor and the stall manager. */
+  function submit(payload) { console.log('[designmystall] lead payload', payload); return new Promise(r => setTimeout(() => r({ ok: true, ref: 'DMS-' + Date.now().toString(36).toUpperCase().slice(-6) }), 900)); }
+
+  g.DMS = { build, svgOf, mount, readForm, concepts, specRows, validEmail, submit, shade, lum, CONCEPTS, TYPES, SIDES, MOODS, NEEDS };
+})(window);
+
+/* small helpers shared by the three page concepts */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function wireForm(form, onChange) {
+  const mark = () => $$('.presets .chip', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.w == form.w.value && b.dataset.d == form.d.value)));
+  $$('.presets .chip', form).forEach(b => b.addEventListener('click', () => { form.w.value = b.dataset.w; form.d.value = b.dataset.d; mark(); onChange('size'); }));
+  form.addEventListener('input', e => { mark(); onChange(e.target.name); });
+  form.addEventListener('submit', e => e.preventDefault());
+  mark();
+}
+function contactError(form) {
+  const c = DMS.readForm(form).contact, box = $('.err', form);
+  const bad = !c.name ? ['name', 'Enter your name so we know who to send the designs to.'] : !DMS.validEmail(c.email) ? ['email', 'Enter a valid email address, like name@company.com.'] : null;
+  if (box) { box.hidden = !bad; box.textContent = bad ? bad[1] : ''; }
+  if (bad) form[bad[0]].focus();
+  return bad;
+}
+const featHTML = m => m.features.map(f => `<li>${f}</li>`).join('');
+const specHTML = (cfg, m) => DMS.specRows(cfg, m).map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+function typeGallery(el, o) {
+  const base = { w: 6, d: 4, sides: 2, mood: o.mood || 'minimal', color: o.color, brand: 'Brand', needs: { reception: 1, led: 1, display: 1 } };
+  el.innerHTML = [
+    ['shell', 'Shell scheme upgrade', 'You keep the organiser\'s white panels. We add graphics, a counter and lighting.', { w: 3, d: 3, sides: 1 }, -.28],
+    ['modular', 'Modular system', 'Aluminium frame with fabric prints. It packs flat, so you can reuse it at the next show.', {}, -.55],
+    ['custom', 'Custom fabricated', 'Built in wood to your design on a raised platform, for when the stall has to stand out.', { w: 6, d: 6, sides: 3 }, -.55],
+    ['double', 'Double-decker', 'A second floor for meetings, suited to large plots at flagship shows.', { w: 9, d: 7, sides: 2 }, -.6]
+  ].map(t => `<article class="type"><div class="type-art">${DMS.svgOf(DMS.build(Object.assign({}, base, t[3], { type: t[0] }), o.v == null ? 1 : o.v), Object.assign({ accent: o.color, yaw: t[4] }, o.view))}</div><h3>${t[1]}</h3><p>${t[2]}</p></article>`).join('');
+}
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+
+/* designmystall — the stall designer page.
+   Needs assets/engine.js (window.DMS and the small helpers $, $$, wireForm, contactError, featHTML). */
+(function () {
+  const form = $('#brief'), stage = $('#stage'), stage2 = $('#stage2'), stages = $('#stages'), hall = $('#hall'), qs = $$('.q', form), prog = $('#prog');
+  const KEY = 'dms-brief-v1', KEEP = ['w', 'd', 'sides', 'type', 'brand', 'color', 'mood', 'show', 'city', 'date'];
+  const SW = ['#bc254a', '#ff5a1f', '#2456e6', '#0e9f7a', '#f5b301', '#7c3aed', '#0c0c0c'];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  /* which parts of the stall exist after each question */
+  const STEP = [{ st: 1, part: 'Floor', msg: 'First, the floor' }, { st: 2, part: 'Walls', msg: 'Walls go up on the closed sides' }, { st: 3, part: 'Structure', msg: 'Frame and structure' }, { st: 4, part: 'Brand', msg: 'Your name on the wall' }, { st: 4, part: 'Colour and finish', msg: 'Colours and finish' }, { st: 5, part: 'Furniture', msg: 'Furniture moves in' }, { st: 5, part: 'Exhibition', msg: 'Almost ready for the show' }, { st: 5, part: 'Your details', msg: 'Ready when you are' }];
+
+  /* ---- 1. start from a shared link, or from the last visit (never the contact details) ---- */
+  const H = new URLSearchParams(location.hash.slice(1));
+  const fromLink = ['w', 'd', 'sides', 'type', 'brand', 'color', 'mood'].some(k => H.has(k));
+  const ok = {
+    w: v => +v >= 2 && +v <= 30, d: v => +v >= 2 && +v <= 30, sides: v => /^[1-4]$/.test(v), type: v => v in DMS.TYPES, mood: v => v in DMS.MOODS,
+    color: v => /^#[0-9a-f]{6}$/i.test(v), brand: v => v.length <= 22, show: v => v.length <= 60, city: v => v.length <= 40, date: v => /^\d{4}-\d{2}-\d{2}$/.test(v)
+  };
+  const fill = (get, needs) => {
+    KEEP.forEach(k => { const v = get(k); if (v != null && v !== '' && ok[k](String(v)) && form.elements[k]) form.elements[k].value = v; });
+    if (needs) $$('input[name=need]', form).forEach(c => c.checked = needs.includes(c.value));
+  };
+  try {
+    if (fromLink) fill(k => H.get(k), H.has('need') ? H.get('need').split(',') : null);
+    else { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) fill(k => s[k], Array.isArray(s.need) ? s.need : null); }
+  } catch (e) { }
+  const save = () => { try { const o = {}; KEEP.forEach(k => o[k] = form.elements[k].value); o.need = $$('input[name=need]:checked', form).map(c => c.value); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } };
+
+  /* quick brand colours */
+  $('#sw').insertAdjacentHTML('beforeend', SW.map(c => `<button type="button" data-c="${c}" style="background:${c}" aria-label="Use colour ${c}"></button>`).join(''));
+  const markSw = () => $$('#sw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === form.color.value.toLowerCase())));
+  $$('#sw button').forEach(b => b.addEventListener('click', () => { form.color.value = b.dataset.c; form.dispatchEvent(new Event('input', { bubbles: true })); }));
+
+  prog.innerHTML = STEP.map((s, k) => `<li><button type="button" data-k="${k}" aria-label="Question ${k + 1}, ${s.part}"></button></li>`).join('');
+  $$('button', prog).forEach(b => b.addEventListener('click', () => go(+b.dataset.k, false)));
+
+  let cfg = DMS.readForm(form), i = 0, maxI = 0, models = null, pick = 0, pick2 = 1, compare = false, prevStage = 1, viewMode = '3d', spin = 0, spinT = 0, logo = null;
+  let previewV = fromLink && /^[0-4]$/.test(H.get('c') || '') ? +H.get('c') : 3;
+  const current = () => models ? models[pick] : DMS.build(cfg, previewV);
+  const view = k => {
+    const st = models ? 9 : STEP[i].st, blue = viewMode === 'blue', plan = viewMode === 'plan';
+    return {
+      model: k === 2 ? models[pick2] : current(), opts: {
+        stage: st, animStage: models ? 0 : prevStage, accent: cfg.color, shadow: 'rgba(0,0,0,.5)', plot: true, tape: '#bc254a', logo: logo && { r: logo.r },
+        mode: blue ? 'wire' : 'solid', paper: '#1c1c1b', line: blue ? '#ff9db5' : '#f3f3f0', dims: blue || plan || (!models && i === 0), people: !blue && !plan && st >= 5
+      }
+    };
+  };
+  const ctl = DMS.mount(stage, () => view(1));
+  const ctl2 = DMS.mount(stage2, () => compare && models ? view(2) : null, ctl.view);
+  const drawAll = a => { ctl.draw(a); if (compare) ctl2.draw(a); };
+  stage.addEventListener('stall:turn', () => compare && ctl2.draw());
+  stage2.addEventListener('stall:turn', () => ctl.draw());
+
+  const toastEl = $('#toast'); let toastT = 0;
+  const toast = t => { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2400); };
+
+  /* ---- 2. a slow turn so the visitor sees the stall from both aisles; stops the moment they touch it ---- */
+  function stopSpin() { clearTimeout(spinT); if (spin) { cancelAnimationFrame(spin); spin = 0; } }
+  function startSpin() {
+    stopSpin(); if (calm || viewMode === 'plan') return;
+    spinT = setTimeout(() => {
+      const y0 = ctl.view.yaw, t0 = performance.now(), amp = cfg.sides === 1 ? .26 : .5;
+      const tick = t => { const s = (t - t0) / 1000; if (s > 9) { spin = 0; return; } ctl.view.yaw = clamp(y0 + Math.sin(s * .7) * amp, -1.25, 1.25); drawAll(); spin = requestAnimationFrame(tick); };
+      spin = requestAnimationFrame(tick);
+    }, 1700);
+  }
+  [stage, stage2].forEach(s => { s.addEventListener('stall:grab', stopSpin); s.addEventListener('keydown', stopSpin); });
+
+  /* ---- 3. four ways to look at it: 3D, from the aisle at eye level, floor plan, blueprint ---- */
+  function setView(mode) {
+    viewMode = mode; stopSpin();
+    $$('.views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === mode)));
+    const side = cfg.sides === 1 ? -.28 : -.55;
+    if (mode === 'plan') { ctl.view.pitch = 1.5; ctl.view.yaw = 0; }
+    else if (mode === 'aisle') { ctl.view.pitch = .15; ctl.view.yaw = cfg.sides === 1 ? -.12 : -.34; }
+    else { if (ctl.view.pitch > 1.3 || ctl.view.pitch < .3) ctl.view.pitch = .52; if (ctl.view.yaw === 0) ctl.view.yaw = side; }
+    $('#hint').textContent = mode === 'aisle' ? 'This is what a visitor sees from the aisle.' : mode === 'plan' ? 'Top view, drawn to scale.' : 'Drag to rotate. Drag up or down to tilt.';
+    drawAll();
+  }
+  $$('.views button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+  /* ---- 4. open floor: how much of the plot is left for people to stand and walk ---- */
+  function openFloor(m) {
+    const n = 10, cols = Math.round(m.W * n), rows = Math.round(m.D * n), g = new Uint8Array(cols * rows);
+    m.boxes.forEach(b => {
+      if (b.g === 'floor' || b.z > 1) return;
+      const x0 = clamp(Math.floor(b.x * n), 0, cols), x1 = clamp(Math.ceil((b.x + b.w) * n), 0, cols), y0 = clamp(Math.floor(b.y * n), 0, rows), y1 = clamp(Math.ceil((b.y + b.d) * n), 0, rows);
+      for (let y = y0; y < y1; y++) g.fill(1, y * cols + x0, y * cols + x1);
+    });
+    let used = 0; for (let k = 0; k < g.length; k++) used += g[k];
+    const total = cols * rows; return { sqm: (total - used) / (n * n), pct: Math.round((total - used) / total * 100) };
+  }
+  const daysTo = () => { const d = form.date.value; if (!ok.date(d)) return null; const n = Math.ceil((new Date(d + 'T00:00:00') - new Date(new Date().toDateString())) / 864e5); return n > 0 ? n : null; };
+
+  function sign() {
+    $('#s-brand').textContent = cfg.brand || 'Your stall';
+    const dd = daysTo();
+    $('#s-size').textContent = `${cfg.w} × ${cfg.d} m, ${DMS.SIDES[cfg.sides].toLowerCase()}` + (dd ? `. Show opens in ${dd} day${dd > 1 ? 's' : ''}` : '');
+    $('#d-note').textContent = dd ? `Your show opens in ${dd} day${dd > 1 ? 's' : ''}.` : '';
+    const m = current(), area = cfg.w * cfg.d, tall = Math.max(...m.boxes.map(b => b.z + b.h)), of = openFloor(m);
+    $('#st-area').textContent = (area % 1 ? area.toFixed(1) : area) + ' sq m';
+    $('#st-tall').textContent = tall.toFixed(1) + ' m';
+    $('#st-open').textContent = `${of.sqm.toFixed(of.sqm < 10 ? 1 : 0)} sq m, ${of.pct}%`;
+    $('#st-meter').style.width = of.pct + '%';
+    markSw();
+  }
+  function go(n, animate, fromStage) {
+    const from = STEP[i].st; i = clamp(n, 0, qs.length - 1); maxI = Math.max(maxI, i); prevStage = fromStage || (STEP[i].st > from ? from + 1 : 99);
+    qs.forEach((q, k) => q.classList.toggle('on', k === i));
+    $$('button', prog).forEach((b, k) => { b.disabled = k > maxI; b.className = k === i ? 'now' : k < i ? 'past' : k <= maxI ? 'seen' : ''; if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    $('#count').textContent = `Question ${i + 1} of ${qs.length}`; $('#part').textContent = STEP[i].part; $('#s-msg').textContent = STEP[i].msg;
+    $('#back').hidden = i === 0; $('#next').textContent = i === qs.length - 1 ? 'Show my 5 designs' : 'Next'; $('#next').classList.toggle('acc', i === qs.length - 1); $('#tip').hidden = i === qs.length - 1;
+    if (cfg.sides === 1 && Math.abs(ctl.view.yaw) > .35 && viewMode !== 'plan') ctl.view.yaw = -.28;
+    sign(); ctl.draw(animate);
+    if (animate && !fromStage) { const f = qs[i].querySelector('input[type=text],input[type=email],input[type=number]'); if (f && i > 0) f.focus({ preventScroll: true }); }
+  }
+
+  /* ---- 5. your own logo on the walls and the counter ---- */
+  const defs = $('#logo-defs'), box = $('#logobox');
+  function setLogo(l) {
+    logo = l; defs.innerHTML = l ? `<symbol id="dms-logo" viewBox="0 0 ${l.w} ${l.h}"><image href="${l.src}" width="${l.w}" height="${l.h}"/></symbol>` : '';
+    box.classList.toggle('has', !!l); $('#logo-prev').hidden = !l; $('#logo-clear').hidden = !l; if (l) $('#logo-prev').src = l.src;
+    $('#logo-label').textContent = l ? 'Change logo' : 'Upload your logo';
+    $('#logo-msg').textContent = l ? 'Your logo is on the stall. The brand name is used where the logo cannot fit.' : 'PNG, JPG, WebP or SVG. It stays in your browser until you send the design.';
+    if (models) { thumbs(); sheet(models[pick]); } drawAll();
+  }
+  $('#logo').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type) || f.size > 8e6) { $('#logo-msg').textContent = 'Use a PNG, JPG, WebP or SVG file under 8 MB.'; e.target.value = ''; return; }
+    const rd = new FileReader();
+    rd.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const nw = img.naturalWidth || 480, nh = img.naturalHeight || 240, sc = Math.min(1, 480 / Math.max(nw, nh)), w = Math.max(1, Math.round(nw * sc)), h = Math.max(1, Math.round(nh * sc));
+        const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+        setLogo({ src: c.toDataURL('image/png'), r: w / h, w, h }); if (i < 3 && !models) go(3, true);
+      };
+      img.onerror = () => { $('#logo-msg').textContent = 'That file could not be read as an image. Try a PNG or JPG.'; };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f); e.target.value = '';
+  });
+  $('#logo-clear').addEventListener('click', () => setLogo(null));
+
+  /* ---- 6. a link that opens this exact stall on any device ---- */
+  function shareLink() {
+    const p = new URLSearchParams();
+    KEEP.forEach(k => { const v = form.elements[k].value; if (v !== '' && v != null) p.set(k, v); });
+    p.set('need', $$('input[name=need]:checked', form).map(c => c.value).join(','));
+    if (models) p.set('c', pick);
+    return location.href.split('#')[0] + '#' + p.toString();
+  }
+  async function copyLink() {
+    const url = shareLink();
+    try { await navigator.clipboard.writeText(url); }
+    catch (e) { const t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (x) { } t.remove(); }
+    toast('Link copied. It opens this exact stall.');
+  }
+  $$('[data-act=link]').forEach(b => b.addEventListener('click', copyLink));
+
+  /* ---- 7. surprise me: a random, sensible brief that builds itself ---- */
+  $('#surprise').addEventListener('click', () => {
+    if (models) reset();
+    const r = a => a[Math.floor(Math.random() * a.length)], s = r([[3, 3], [6, 3], [6, 6], [9, 6], [12, 9]]), A = s[0] * s[1];
+    form.w.value = s[0]; form.d.value = s[1];
+    form.sides.value = r(A >= 36 ? ['2', '3', '4'] : A >= 18 ? ['1', '2', '3'] : ['1', '2']);
+    form.type.value = r(A >= 36 ? ['custom', 'modular', 'double'] : A <= 9 ? ['shell', 'modular', 'custom'] : ['custom', 'modular']);
+    form.mood.value = r(Object.keys(DMS.MOODS)); form.color.value = r(SW);
+    $$('input[name=need]', form).forEach(c => c.checked = c.value === 'reception' || Math.random() < .55);
+    previewV = r([0, 1, 2, 3, 4]);
+    cfg = DMS.readForm(form); save(); setView('3d'); maxI = Math.max(maxI, 5); go(5, true, 1); startSpin();
+    $('#s-msg').textContent = `Surprise: ${cfg.w} × ${cfg.d} m, ${DMS.TYPES[cfg.type].toLowerCase()}, ${DMS.MOODS[cfg.mood].toLowerCase()}`;
+  });
+
+  /* other parts of the page can load a layout or build style into the designer: DMSload('sides=3&w=8&d=6') */
+  window.DMSload = q => {
+    if (models) reset();
+    const p = new URLSearchParams(q); fill(k => p.get(k), p.has('need') ? p.get('need').split(',') : null);
+    cfg = DMS.readForm(form); save(); setView('3d'); maxI = Math.max(maxI, 5); go(5, true, 1); startSpin();
+    $('#build').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  /* ---- the printable design sheet: 3D view, floor plan, specification and what is included ---- */
+  function sheet(m) {
+    const c = cfg.contact, brand = cfg.brand || 'Your stall', dd = daysTo(), of = openFloor(m);
+    const date = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    const show = [c.show, c.city, c.date].filter(Boolean).join(', ');
+    const rows = DMS.specRows(cfg, m).concat([['Open floor', `${of.sqm.toFixed(1)} sq m (${of.pct}% of the plot)`]], show ? [['Exhibition', show]] : [], dd ? [['Days to the show', String(dd)]] : [], c.name ? [['Prepared for', [c.name, c.company].filter(Boolean).join(', ')]] : []);
+    const lg = logo && { r: logo.r };
+    const v3 = DMS.svgOf(m, { accent: cfg.color, shadow: 'rgba(0,0,0,.16)', people: true, figure: '#0c0c0c', plot: true, tape: '#bc254a', logo: lg, yaw: cfg.sides === 1 ? -.28 : -.55 });
+    const v2 = DMS.svgOf(m, { mode: 'wire', paper: '#ffffff', line: '#0c0c0c', dims: true, pitch: 1.5, yaw: 0 });
+    $('#sheet').innerHTML = `<header><b>designmystall</b><span>Concept design sheet, ${esc(date)}</span></header>
+      <h1>${esc(brand)}</h1><p class="tag">${esc(m.name)}. ${esc(m.line)}</p>
+      <div class="views2">${v3}${v2}</div>
+      <div class="cols"><div><h2>Specification</h2><dl>${rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div>
+      <div><h2>Included in this concept</h2><ul>${m.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></div>
+      <footer>This is a concept sketch, not a construction drawing. Final drawings and the quote are prepared by our design team after confirming your plot and the venue rules. designmystall.com</footer>`;
+  }
+
+  /* ---- 8. save the view on screen as a PNG image ---- */
+  function png() {
+    const el = stage.querySelector('svg'); if (!el) return;
+    let s = new XMLSerializer().serializeToString(el);
+    if (logo) s = s.replace(/<use([^>]*?)href="#dms-logo"([^>]*?)\/?>(<\/use>)?/g, (_, a, b) => `<image${a}href="${logo.src}"${b} preserveAspectRatio="xMidYMid meet"/>`);
+    s = s.replace(/var\(--stall-font,system-ui,sans-serif\)/g, 'Arial,Helvetica,sans-serif').replace(/var\(--dim-font,inherit\)/g, 'Arial,Helvetica,sans-serif').replace('<svg ', '<svg width="1600" height="1200" ');
+    const url = URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' })), img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = 1600; c.height = 1320; const x = c.getContext('2d');
+      const gr = x.createRadialGradient(800, 760, 60, 800, 760, 900); gr.addColorStop(0, '#55554f'); gr.addColorStop(.55, '#2a2a28'); gr.addColorStop(1, '#0c0c0c');
+      x.fillStyle = gr; x.fillRect(0, 0, 1600, 1200); x.drawImage(img, 0, 0, 1600, 1200);
+      x.fillStyle = '#bc254a'; x.fillRect(0, 1200, 1600, 120); x.fillStyle = '#fff'; x.textBaseline = 'middle';
+      x.font = '600 40px Arial, Helvetica, sans-serif'; x.fillText(cfg.brand || 'Your stall', 48, 1260);
+      const m = current(), t = `${models ? m.name + ' concept, ' : ''}${cfg.w} × ${cfg.d} m, ${DMS.SIDES[cfg.sides].toLowerCase()}   designmystall.com`;
+      x.font = '400 30px Arial, Helvetica, sans-serif'; x.textAlign = 'right'; x.fillText(t, 1552, 1260);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = ((cfg.brand || 'stall').replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '') || 'stall') + '-' + (models ? m.name.replace(/\s+/g, '-') : 'preview').toLowerCase() + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Image saved.'); }, 'image/png');
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); toast('The image could not be made in this browser. Use Save design sheet as PDF.'); };
+    img.src = url;
+  }
+  $('#png').addEventListener('click', png);
+
+  /* ---- results: five concepts, pick one, or compare two side by side ---- */
+  function thumbs() {
+    $('#pickme').innerHTML = models.map((m, k) => `<button type="button" data-i="${k}"><span class="th">${DMS.svgOf(m, { accent: cfg.color, shadow: null, logo: logo && { r: logo.r } })}</span><span><b>${m.name}</b><small>${m.line}</small></span><span class="badge"></span></button>`).join('');
+    $$('#pickme button').forEach(b => b.addEventListener('click', () => choose(+b.dataset.i)));
+    marks();
+  }
+  function marks() {
+    $$('#pickme button').forEach((b, j) => {
+      b.setAttribute('aria-pressed', String(j === pick || (compare && j === pick2)));
+      $('.badge', b).innerHTML = compare ? (j === pick ? '<i class="ab">A</i>' : j === pick2 ? '<i class="ab b">B</i>' : '') : `<kbd aria-hidden="true">${j + 1}</kbd>`;
+    });
+    $('#tag1').hidden = $('#tag2').hidden = !compare;
+    if (compare) { $('#tag1').textContent = 'A · ' + models[pick].name; $('#tag2').textContent = 'B · ' + models[pick2].name; }
+  }
+  function finish() {
+    if (contactError(form)) return;
+    if (form.phone.value.replace(/\D/g, '').length < 7) { const e = $('.err', form); e.hidden = false; e.textContent = 'Enter a phone number so our stall manager can call you about the quote.'; form.phone.focus(); return; }
+    cfg = DMS.readForm(form); cfg.contact.company = form.company.value.trim(); cfg.contact.budget = form.budget.value;
+    models = DMS.concepts(cfg); pick = fromLink ? previewV : 0; pick2 = (pick + 1) % 5;
+    form.hidden = true; $('#results').hidden = false; $('#headline').textContent = 'Five concepts for ' + (cfg.brand || 'your stall') + '.'; $('#sub').hidden = true; $('#shared').hidden = true;
+    thumbs(); hall.classList.add('lit'); setView('3d');
+    choose(pick, true); $('#r-title').focus({ preventScroll: true });
+  }
+  function choose(k, first) {
+    if (compare && !first) { if (k === pick) return; pick2 = k; } else { pick = k; if (pick2 === pick) pick2 = (pick + 1) % 5; }
+    const m = models[pick];
+    marks();
+    $('#r-feats').innerHTML = featHTML(m); $('#s-msg').textContent = compare ? `${m.name} against ${models[pick2].name}` : m.name + ': ' + m.line;
+    $('#done').hidden = true; $('#r-actions').hidden = false; $('#send').disabled = false; $('#send').textContent = 'Email me this design';
+    $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(`${cfg.brand || 'Our'} stall concept from designmystall.com: ${m.name}, ${cfg.w} × ${cfg.d} m, ${DMS.SIDES[cfg.sides].toLowerCase()}. Open it in 3D: ${shareLink()}`);
+    sign(); sheet(m); drawAll(true); startSpin();
+  }
+  function setCompare(on) {
+    compare = on; $('#cmp').setAttribute('aria-pressed', String(on)); stage2.hidden = !on; stages.classList.toggle('two', on);
+    $('#cmp-tip').hidden = !on; $('#cmp').textContent = on ? 'Stop comparing' : 'Compare two concepts';
+    if (on && viewMode === 'plan') setView('3d');
+    marks(); $('#s-msg').textContent = on ? `${models[pick].name} against ${models[pick2].name}` : models[pick].name + ': ' + models[pick].line; drawAll(true);
+  }
+  $('#cmp').addEventListener('click', () => setCompare(!compare));
+  $('#swap').addEventListener('click', () => { const t = pick; pick = pick2; pick2 = t; choose(pick, true); });
+  function reset() {
+    if (compare) setCompare(false);
+    models = null; stopSpin(); hall.classList.remove('lit');
+    $('#results').hidden = true; form.hidden = false; $('#sub').hidden = false;
+    $('#headline').textContent = 'Answer eight questions. Watch your stall get built.';
+  }
+
+  $('#next').addEventListener('click', () => i === qs.length - 1 ? finish() : go(i + 1, true));
+  $('#back').addEventListener('click', () => go(i - 1, false));
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'radio' && e.target.type !== 'file') { e.preventDefault(); $('#next').click(); } });
+  document.addEventListener('keydown', e => { if (models && /^[1-5]$/.test(e.key) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) choose(+e.key - 1); });
+  wireForm(form, () => { cfg = DMS.readForm(form); sign(); save(); prevStage = 99; ctl.draw(); });
+  $('#edit').addEventListener('click', () => { reset(); go(0, false); });
+  $('#pdf').addEventListener('click', () => window.print());
+  $('#send').addEventListener('click', async () => {
+    const b = $('#send'); b.disabled = true; b.textContent = 'Sending…';
+    const res = await DMS.submit({ brief: cfg, concept: models[pick].name, features: models[pick].features, link: shareLink(), logo: logo ? logo.src : null, image: stage.innerHTML });
+    $('#r-actions').hidden = true; const d = $('#done'); d.hidden = false;
+    d.innerHTML = `<b>Sent</b>Your ${esc(models[pick].name)} design is on its way to ${esc(cfg.contact.email)} and to our stall manager. Reference ${esc(res.ref)}.`;
+  });
+
+  /* common sizes: each card is drawn by the same engine, and loads that plot into the designer */
+  const base = { sides: 2, type: 'custom', mood: 'minimal', color: '#bc254a', brand: 'Brand', needs: { reception: 1, led: 1, display: 1 } };
+  $('#sizegrid').innerHTML = [[3, 3], [6, 3], [6, 6], [9, 6], [12, 9]].map(s => `<button type="button" data-w="${s[0]}" data-d="${s[1]}">${DMS.svgOf(DMS.build(Object.assign({}, base, { w: s[0], d: s[1] }), 1), { accent: '#bc254a', shadow: 'rgba(12,12,12,.14)' })}<b>${s[0]} × ${s[1]} m</b><small>${s[0] * s[1]} sq m</small></button>`).join('');
+  $$('#sizegrid button').forEach(b => b.addEventListener('click', () => {
+    if (models) reset();
+    form.w.value = b.dataset.w; form.d.value = b.dataset.d; form.dispatchEvent(new Event('input', { bubbles: true }));
+    go(0, true); $('#build').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }));
+
+  cfg = DMS.readForm(form);
+  if (fromLink) {           /* a shared stall opens fully built, on the furniture step */
+    $('#shared').hidden = false; $('#shared b').textContent = (cfg.brand || 'A stall') + (H.has('c') ? ', ' + DMS.CONCEPTS[previewV].name + ' concept' : '');
+    maxI = 5; go(5, true, 1); startSpin();
+  } else go(0, true);
+})();
+
+/* designmystall — shared page behaviour. Needs assets/engine.js. */
+(function () {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ACC = '#bc254a';
+
+  /* mobile menu */
+  const menu = $('.menu'), nav = $('#nav');
+  if (menu) menu.addEventListener('click', () => { const on = !nav.classList.contains('open'); nav.classList.toggle('open', on); menu.setAttribute('aria-expanded', String(on)); });
+
+  /* every illustration on the site is drawn by the stall engine:
+     <div class="art" data-stall="w=6&d=3&sides=2&type=custom&v=1" data-drag data-stage="3" data-mode="plan"></div> */
+  function cfgOf(q) {
+    const p = new URLSearchParams(q), needs = {};
+    (p.get('need') || 'reception,led,display').split(',').filter(Boolean).forEach(k => needs[k] = 1);
+    return { w: +p.get('w') || 6, d: +p.get('d') || 3, sides: +p.get('sides') || 2, type: p.get('type') || 'custom', mood: p.get('mood') || 'minimal', color: p.get('color') || ACC, brand: p.get('brand') || 'Brand', needs, v: p.has('v') ? +p.get('v') : 1 };
+  }
+  function optsOf(el, c) {
+    const d = el.dataset, o = { accent: c.color, shadow: d.dark != null ? 'rgba(0,0,0,.5)' : 'rgba(12,12,12,.14)' };
+    if (d.stage) o.stage = +d.stage;
+    if (d.people != null) { o.people = true; o.figure = d.dark != null ? '#f3f3f0' : '#0c0c0c'; }
+    if (d.plot != null) { o.plot = true; o.tape = ACC; }
+    if (d.mode === 'plan') Object.assign(o, { mode: 'wire', paper: '#ffffff', line: '#0c0c0c', dims: true, pitch: 1.5, yaw: 0, shadow: null });
+    if (d.mode === 'blue') Object.assign(o, { mode: 'wire', paper: '#1c1c1b', line: '#ff9db5', dims: true });
+    if (d.dims != null) { o.dims = true; o.line = d.dark != null ? '#f3f3f0' : '#0c0c0c'; }
+    return o;
+  }
+  window.DMSart = function (el) {
+    const c = cfgOf(el.dataset.stall), m = DMS.build(c, c.v), o = optsOf(el, c), side = c.sides === 1 ? -.28 : -.55;
+    if (el.dataset.drag == null) { el.innerHTML = DMS.svgOf(m, Object.assign({ yaw: el.dataset.yaw ? +el.dataset.yaw : side }, o)); return null; }
+    const ctl = DMS.mount(el, () => ({ model: DMS.build(cfgOf(el.dataset.stall), cfgOf(el.dataset.stall).v), opts: optsOf(el, cfgOf(el.dataset.stall)) }));
+    ctl.view.yaw = side; ctl.draw(true);
+    if (el.dataset.spin != null && !calm) {       /* a slow sway until the visitor takes over */
+      let on = true, t0 = performance.now(); const y0 = side, amp = c.sides === 1 ? .22 : .45;
+      const tick = t => { if (!on) return; ctl.view.yaw = y0 + Math.sin((t - t0) / 1000 * .5) * amp; ctl.draw(); requestAnimationFrame(tick); };
+      el.addEventListener('stall:grab', () => on = false); el.addEventListener('keydown', () => on = false);
+      requestAnimationFrame(tick);
+    }
+    return ctl;
+  };
+  const arts = {}; $$('[data-stall]').forEach(el => { const c = DMSart(el); if (el.id) arts[el.id] = c; });
+
+  /* home: type your brand, pick a colour and a layout, and the hero stall changes with you */
+  const hero = $('#herostall');
+  if (hero) {
+    const f = $('#try'), SW = ['#bc254a', '#ff5a1f', '#2456e6', '#0e9f7a', '#f5b301', '#7c3aed', '#0c0c0c'];
+    const st = { sides: 2, color: ACC, brand: '', w: 6, d: 4 };
+    $('#trysw').insertAdjacentHTML('beforeend', SW.map(c => `<button type="button" data-c="${c}" style="background:${c}" aria-label="Use colour ${c}" aria-pressed="${c === ACC}"></button>`).join(''));
+    const q = () => { const p = new URLSearchParams({ w: st.w, d: st.d, sides: st.sides, type: 'custom', mood: 'bold', color: st.color, need: 'reception,led,display,meeting' }); if (st.brand) p.set('brand', st.brand); return p; };
+    const paint = () => {
+      const p = q(); p.set('v', '0'); if (!st.brand) p.set('brand', 'Your brand'); hero.dataset.stall = p.toString(); arts.herostall.draw();
+      $('#trygo').href = 'stall-designer.html#' + q().toString();
+      $('#herosign b').textContent = st.brand || 'Your brand';
+      $('#herosign span').textContent = `${st.w} × ${st.d} m, ${DMS.SIDES[st.sides].toLowerCase()}`;
+    };
+    f.brand.addEventListener('input', () => { st.brand = f.brand.value.trim().slice(0, 22); paint(); });
+    $$('#trysw button').forEach(b => b.addEventListener('click', () => { st.color = b.dataset.c; $$('#trysw button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); paint(); }));
+    $$('#heroseg button').forEach(b => b.addEventListener('click', () => {
+      st.sides = +b.dataset.sides; const s = { 1: [6, 3], 2: [6, 4], 3: [8, 6], 4: [9, 9] }[st.sides]; st.w = s[0]; st.d = s[1];
+      $$('#heroseg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); paint(); arts.herostall.draw(true);
+    }));
+    f.addEventListener('submit', e => { e.preventDefault(); location.href = $('#trygo').href; });
+    paint();
+  }
+
+  /* faq and blog: filter as you type */
+  const fq = $('#faqsearch');
+  if (fq) fq.addEventListener('input', () => {
+    const t = fq.value.trim().toLowerCase(); let n = 0;
+    $$('.faq details').forEach(d => { const hit = !t || d.textContent.toLowerCase().includes(t); d.hidden = !hit; if (hit) n++; });
+    $$('.faq h3').forEach(h => { let e = h.nextElementSibling, any = false; while (e && e.tagName === 'DETAILS') { if (!e.hidden) any = true; e = e.nextElementSibling; } h.hidden = !any; });
+    $('#faqnone').hidden = n > 0; $('#faqcount').textContent = n + (n === 1 ? ' question' : ' questions');
+  });
+  const bf = $$('#blogfilters button');
+  if (bf.length) {
+    const bs = $('#blogsearch'), run = () => {
+      const cat = (bf.find(b => b.getAttribute('aria-pressed') === 'true') || {}).dataset.cat, t = bs.value.trim().toLowerCase(); let n = 0;
+      $$('.post').forEach(p => { const hit = (cat === 'all' || p.dataset.cat === cat) && (!t || p.textContent.toLowerCase().includes(t)); p.hidden = !hit; if (hit) n++; });
+      $('#blognone').hidden = n > 0;
+    };
+    bf.forEach(b => b.addEventListener('click', () => { bf.forEach(x => x.setAttribute('aria-pressed', String(x === b))); run(); }));
+    bs.addEventListener('input', run);
+  }
+
+  /* contact: the stall last built in the designer can travel with the enquiry */
+  const cf = $('#enquiry');
+  if (cf) {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('dms-brief-v1') || 'null'); } catch (e) { }
+    if (saved && saved.w && saved.d) {
+      const p = new URLSearchParams({ w: saved.w, d: saved.d, sides: saved.sides || 2, type: saved.type || 'custom', mood: saved.mood || 'bold', color: saved.color || ACC, need: (saved.need || []).join(','), v: 3 });
+      if (saved.brand) p.set('brand', saved.brand);
+      const el = $('#savedart'); el.dataset.stall = p.toString(); DMSart(el);
+      $('#savedline').textContent = `${saved.brand ? saved.brand + ', ' : ''}${saved.w} × ${saved.d} m, ${(DMS.SIDES[saved.sides] || '').toLowerCase()}, ${(DMS.TYPES[saved.type] || '').toLowerCase()}.`;
+      p.delete('v'); $('#savedopen').href = 'stall-designer.html#' + p.toString();
+      $('#saved').hidden = false; $('#nosaved').hidden = true;
+    }
+    cf.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = k => (cf.elements[k].value || '').trim(), err = $('.err', cf);
+      const bad = !v('name') ? ['name', 'Enter your full name.'] : !v('company') ? ['company', 'Enter your company name.'] : !DMS.validEmail(v('email')) ? ['email', 'Enter a valid work email, like name@company.com.'] : !v('city') ? ['city', 'Enter your city.'] : v('phone').replace(/\D/g, '').length < 7 ? ['phone', 'Enter a phone number we can call you on.'] : !v('need') ? ['need', 'Tell us briefly what you need.'] : null;
+      err.hidden = !bad; if (bad) { err.textContent = bad[1]; cf.elements[bad[0]].focus(); return; }
+      const b = $('button[type=submit]', cf); b.disabled = true; b.textContent = 'Sending…';
+      const data = {}; ['name', 'company', 'email', 'city', 'phone', 'show', 'month', 'budget', 'need'].forEach(k => data[k] = v(k));
+      if (saved && $('#attach') && $('#attach').checked) data.stall = saved;
+      const res = await DMS.submit({ enquiry: data });
+      cf.hidden = true; const d = $('#thanks'); d.hidden = false; $('#thanksref').textContent = res.ref; d.focus();
+    });
+  }
+})();
+
+(function(){
+  const s=$('#surprise'), roll=b=>{b.classList.remove('rolling');void b.offsetWidth;b.classList.add('rolling');};
+  s.addEventListener('click',()=>roll(s));
+  $$('[data-surprise]').forEach(b=>b.addEventListener('click',()=>{roll(b);s.click();$('#build').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
+  $$('[data-load]').forEach(b=>b.addEventListener('click',()=>DMSload(b.dataset.load)));
+})();
+
+</script>
+</body>
+</html>
